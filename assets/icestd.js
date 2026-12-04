@@ -2,6 +2,13 @@
 (async () => {
   const q = new URLSearchParams(location.search);
   const ad = (q.get('utm_content') || Site.utm().utm_content || '').toLowerCase();
+  // 첫 문구: 영상·노션 A/B/C 후킹과 동일 (utm_content=ad-a/b/c)
+  (() => {
+    const H = {'ad-a':'<span class="nw">얼음정수기,</span> <span class="nw"><em>얼음 용량도</em></span> <span class="nw">확인했나요?</span>','ad-b':'<span class="nw">콤팩트한 크기,</span> <span class="nw"><em>얼음은 1.1kg</em></span>','ad-c':'<span class="nw">아이콘 얼음정수기,</span> <span class="nw"><em>월 45,900원부터</em></span>'};
+    const h = document.getElementById('ms-h1');
+    const t = H[(q.get('utm_content') || '').toLowerCase()];
+    if (h && t) h.innerHTML = t;
+  })();
   // 상담 신청
   const hyphen = v => {
     const d = v.replace(/\D/g, '').slice(0, 11);
