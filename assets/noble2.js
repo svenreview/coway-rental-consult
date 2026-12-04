@@ -2,6 +2,13 @@
 (async () => {
   const q = new URLSearchParams(location.search);
   const ad = (q.get('utm_content') || Site.utm().utm_content || '').toLowerCase();
+  // 첫 문구: 영상·노션 A/B/C 후킹과 동일 (utm_content=ad-a/b/c)
+  (() => {
+    const H = {'ad-a':'<span class="nw">우리 집 공기,</span> <span class="nw"><em>한 방향만</em></span> <span class="nw">신경 쓰고 있나요?</span>','ad-b':'<span class="nw">상하 4D 입체청정,</span> <span class="nw"><em>공기 흐름까지</em></span> <span class="nw">생각한 설계</span>','ad-c':'<span class="nw">노블 공기청정기2,</span> <span class="nw"><em>월 30,900원부터</em></span>'};
+    const h = document.getElementById('ms-h1');
+    const t = H[(q.get('utm_content') || '').toLowerCase()];
+    if (h && t) h.innerHTML = t;
+  })();
   // 상담 신청
   const hyphen = v => {
     const d = v.replace(/\D/g, '').slice(0, 11);
