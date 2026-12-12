@@ -35,7 +35,7 @@ module.exports = async (req, res) => {
   const r = await fetch(`${SB_URL}/rest/v1/inquiries`, { method: 'POST', headers: { ...sbHeaders(), Prefer: 'return=minimal' }, body: JSON.stringify(row) });
   if (!r.ok) return res.status(500).json({ error: '저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.' });
   // 알림이 실패해도 접수는 된 것으로 본다. 메일·문자·시트 기록을 동시에 시도한다.
-  await Promise.allSettled([notify(row, req.headers.host), telegramAlert(row), textAlerts(row), sheetLog(row)]);
+  await Promise.allSettled([notify(row, req.headers.host), telegramAlert(row), textAlerts(row), sheetLog(row), notionLog(row)]);
   return res.status(200).json({ ok: true });
 };
 
@@ -191,4 +191,33 @@ async function sheetLog(row) {
     body: JSON.stringify({ token: process.env.SHEET_WEBHOOK_TOKEN || '', at, ...row }),
     signal: AbortSignal.timeout(5000),
   });
+}
+
+// ── 노션 상담 접수 DB 기록 ─────────────────────────────────────────
+// 환경변수 NOTION_TOKEN, NOTION_INQUIRY_DB 가 있을 때만 노션 「코웨이 DB 접수 창고 > 상담 접수」에 새 상담을 한 줄씩 남긴다. (2026-12-12)
+// 연결: 노션 학교 계정(SUN님의 워크스페이스)의 '코웨이 상담 접수 저장' 연결. 실패해도 접수는 된 것으로 본다.
+async function notionLog(row) {
+  const token = process.env.NOTION_TOKEN;
+  const db = process.env.NOTION_INQUIRY_DB;
+  if (!token || !db) return;
+  const txt = v => [{ text: { content: String(v || '').slice(0, 1900) } }];
+  const src = row.utm_source ? [row.utm_source, row.utm_medium, row.utm_campaign, row.utm_content].filter(Boolean).join(' / ') : (row.referrer || '직접 방문');
+  const isTest = /test|테스트/i.test(`${row.name} ${src}`);
+  const properties = {
+    '이름': { title: txt(row.name) },
+    '접수 시각': { date: { start: new Date().toISOString() } },
+    '연락처': { rich_text: txt(row.contact) },
+    '상담받을 제품': { rich_text: txt(row.products || '제품 미정') },
+    '문의 내용': { rich_text: txt(row.message) },
+    '유입 경로': { rich_text: txt(src) },
+    '상태': { select: { name: isTest ? '테스트' : '새 문의' } },
+  };
+  if (row.kind) properties['구분'] = { select: { name: row.kind } };
+  const r = await fetch('https://api.notion.com/v1/pages', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Notion-Version': '2022-06-28', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ parent: { database_id: db }, properties }),
+    signal: AbortSignal.timeout(5000),
+  });
+  if (!r.ok) console.error('notion', r.status, await r.text().catch(() => ''));
 }
