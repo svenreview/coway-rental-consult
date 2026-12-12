@@ -33,7 +33,12 @@ module.exports = async (req, res) => {
   if (!row.name || !row.contact) return res.status(400).json({ error: '이름과 연락처를 적어 주세요' });
   if (!row.consent) return res.status(400).json({ error: '개인정보 수집·이용에 동의해 주세요' });
   const r = await fetch(`${SB_URL}/rest/v1/inquiries`, { method: 'POST', headers: { ...sbHeaders(), Prefer: 'return=minimal' }, body: JSON.stringify(row) });
-  if (!r.ok) return res.status(500).json({ error: '저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.' });
+  if (!r.ok) {
+    // 저장 실패 원인을 Vercel 로그에 남기고, 상담을 놓치지 않도록 노션 접수 DB에는 따로 남겨 둔다.
+    console.error('supabase', r.status, await r.text().catch(() => ''));
+    await notionLog({ ...row, message: `[Supabase 저장 실패] ${row.message || ''}` }).catch(() => {});
+    return res.status(500).json({ error: '저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.' });
+  }
   // 알림이 실패해도 접수는 된 것으로 본다. 메일·문자·시트 기록을 동시에 시도한다.
   await Promise.allSettled([notify(row, req.headers.host), telegramAlert(row), textAlerts(row), sheetLog(row), notionLog(row)]);
   return res.status(200).json({ ok: true });
