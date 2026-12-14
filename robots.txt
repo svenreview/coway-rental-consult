@@ -1,6 +1,39 @@
+# 코웨이 렌탈 맞춤 상담 (https://www.coway-rental.com)
+# 검색 엔진과 AI 검색·에이전트 크롤러가 공개 페이지를 읽을 수 있게 허용합니다.
+# 광고 전용 제품 랜딩 페이지는 각 페이지 <head>의 noindex로 제외됩니다.
+
 User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /api/
 
+# 검색 엔진
+User-agent: Googlebot
+User-agent: Googlebot-Image
+User-agent: bingbot
+User-agent: Yeti
+User-agent: Daumoa
+User-agent: Applebot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+# AI 검색·생성 엔진
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
 Sitemap: https://www.coway-rental.com/sitemap.xml
+
+# AI·에이전트용 사이트 요약 파일
+# LLMs: https://www.coway-rental.com/llms.txt
