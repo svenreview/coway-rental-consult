@@ -3,7 +3,14 @@
 // 사용하는 환경변수(코웨이 접수와 같은 값): TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, RESEND_API_KEY, NOTIFY_EMAIL, NOTIFY_FROM
 const clip = (v, n) => String(v ?? '').trim().slice(0, n);
 
+const ORIGINS = ['https://ksven.kr', 'https://www.ksven.kr', 'https://www.coway-rental.com'];
+
 module.exports = async (req, res) => {
+  const origin = req.headers.origin;
+  if (ORIGINS.includes(origin)) { res.setHeader('Access-Control-Allow-Origin', origin); res.setHeader('Vary', 'Origin'); }
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST만 가능해요' });
   let b = req.body || {};
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch { b = {}; } }
@@ -25,7 +32,7 @@ module.exports = async (req, res) => {
   if (!row.consent) return res.status(400).json({ error: '개인정보 수집·이용에 동의해 주세요' });
 
   const lines = [
-    '📸 [잘파연] 인스타 릴스 대행 상담 신청',
+    '📸 [잘파연] 인스타 릴스 상담 신청',
     '',
     `이름: ${row.name}`,
     `연락처: ${row.contact}`,
@@ -40,7 +47,7 @@ module.exports = async (req, res) => {
     '',
     '── 첫인사 문자 (복사해서 보내기) ──',
     '안녕하세요, 잘파는 연구소 서울지사입니다.',
-    `${row.name}님, 인스타 릴스 대행 상담 신청 잘 받았습니다.`,
+    `${row.name}님, 인스타 릴스 상담 신청 잘 받았습니다.`,
     '확인 후 남겨주신 번호로 연락드리겠습니다.',
     '잘파는 연구소 서울지사 010-3490-8733',
   ];
