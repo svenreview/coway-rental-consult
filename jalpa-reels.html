@@ -214,7 +214,7 @@ html.embed body{padding-bottom:0}
 <script>
 (function(){ if (window.self === window.top) return;
   document.documentElement.classList.add('embed');
-  var post=function(){ parent.postMessage({jrHeight: document.documentElement.scrollHeight}, '*'); };
+  var post=function(){ var ft=document.querySelector('footer'); var hgt=Math.ceil(ft.getBoundingClientRect().bottom + window.scrollY + 8); parent.postMessage({jrHeight: hgt}, '*'); };
   window.addEventListener('load', post); window.addEventListener('resize', post);
   document.addEventListener('toggle', post, true); setTimeout(post, 800); setTimeout(post, 2500);
   document.querySelectorAll('a[href^="tel:"]').forEach(function(a){ a.target='_top'; });
