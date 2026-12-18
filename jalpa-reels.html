@@ -15,35 +15,35 @@
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--y:#ffd400;--ink:#111;--bg:#fffdf4;--muted:#5c5c5c;--line:#ece4bf}
 html{scroll-behavior:smooth}
-body{font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+body{word-break:keep-all;overflow-wrap:break-word;letter-spacing:-.2px;font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;padding-bottom:84px}
 .wrap{max-width:520px;margin:0 auto;padding:0 20px}
 section{padding:56px 0}
 .hl{background:linear-gradient(transparent 58%,var(--y) 58%);padding:0 2px}
-.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:18px;padding:18px 0}
+.logo{display:flex;align-items:center;gap:0;font-weight:900;font-size:18px;padding:18px 0}
 .logo b{box-shadow:inset 0 -7px 0 var(--y)}
-.logo small{font-size:13px;font-weight:700;color:var(--muted);border-left:1px solid #ccc;padding-left:8px}
+.logo small{font-size:13px;font-weight:700;color:var(--muted);border-left:1px solid #ccc;padding-left:8px;margin-left:10px}
 /* hero */
 .hero{padding:8px 0 48px;position:relative;overflow:hidden}
 .hero:before{content:"";position:absolute;width:420px;height:420px;right:-180px;top:-60px;background:radial-gradient(circle,rgba(255,212,0,.45),transparent 65%);z-index:-1}
 .badge{display:inline-block;background:var(--ink);color:var(--y);font-weight:800;font-size:13px;padding:7px 14px;border-radius:30px}
-.hero h1{font-size:38px;line-height:1.28;font-weight:900;letter-spacing:-1px;margin:18px 0 14px}
-.hero p.sub{font-size:17px;color:#333}
-.phone{margin:30px auto 6px;width:210px;height:330px;border-radius:34px;background:var(--ink);padding:10px;box-shadow:0 20px 40px rgba(0,0,0,.18);transform:rotate(-4deg);position:relative}
+.hero h1{font-size:36px;line-height:1.3;font-weight:900;letter-spacing:-1px;margin:18px 0 14px}
+.hero p.sub{font-size:16.5px;line-height:1.65;color:#333}
+.phone{margin:28px auto 4px;width:180px;height:286px;border-radius:34px;background:var(--ink);padding:10px;box-shadow:0 20px 40px rgba(0,0,0,.18);transform:rotate(-4deg);position:relative}
 .screen{width:100%;height:100%;border-radius:26px;background:linear-gradient(#ffe680,#ffbb00);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;font-weight:900;font-size:18px}
 .play{width:62px;height:62px;border-radius:50%;background:rgba(17,17,17,.88);display:flex;align-items:center;justify-content:center}
 .play:after{content:"";border-left:20px solid var(--y);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
 .chip{position:absolute;background:#fff;border:1px solid var(--line);border-radius:30px;padding:8px 14px;font-weight:800;font-size:14px;box-shadow:0 6px 16px rgba(0,0,0,.08);transform:rotate(4deg)}
-.chip.c1{right:-70px;top:40px}.chip.c2{left:-74px;bottom:70px;background:var(--ink);color:var(--y);border:0}
+.chip.c1{right:-72px;top:34px}.chip.c2{left:-76px;bottom:58px;background:var(--ink);color:var(--y);border:0}
 .btns{display:flex;flex-direction:column;gap:10px;margin-top:30px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;height:58px;border-radius:16px;font-weight:900;font-size:18px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
 .btn.main{background:var(--ink);color:var(--y)}
 .btn.sub{background:#fff;color:var(--ink);border:2px solid var(--ink)}
-h2{font-size:27px;line-height:1.35;font-weight:900;letter-spacing:-.5px;margin-bottom:22px}
+h2{font-size:26px;line-height:1.4;font-weight:900;letter-spacing:-.5px;margin-bottom:22px}
 .eyebrow{font-size:13px;font-weight:800;color:#b38f00;letter-spacing:1px;margin-bottom:8px}
 .cards{display:grid;gap:12px}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 18px 64px;position:relative;font-size:16px}
-.card b{display:block;font-size:17px;margin-bottom:2px}
-.card i{position:absolute;left:18px;top:18px;width:32px;height:32px;border-radius:50%;background:var(--y);font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 18px 62px;position:relative;font-size:15.5px;line-height:1.6;color:#444}
+.card b{display:block;font-size:17px;line-height:1.4;margin-bottom:4px;color:var(--ink)}
+.card i{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:50%;background:var(--y);font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px}
 .dark{background:var(--ink);color:#fff}
 .dark h2 .hl{background:linear-gradient(transparent 58%,rgba(255,212,0,.5) 58%)}
 .dark .card{background:#1d1d1d;border-color:#333;color:#ddd}
@@ -54,12 +54,12 @@ h2{font-size:27px;line-height:1.35;font-weight:900;letter-spacing:-.5px;margin-b
 .step:last-child{border:0}
 .step span{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:var(--ink);color:var(--y);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:14px;margin-top:2px}
 .step b{display:block;font-size:17px}
-.step p{font-size:15px;color:var(--muted)}
+.step p{font-size:15px;line-height:1.55;color:var(--muted);margin-top:2px}
 details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
 summary{font-weight:800;font-size:16px;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary:before{content:"Q. ";color:#b38f00}
-details p{margin-top:10px;font-size:15px;color:#444}
+details p{margin-top:10px;font-size:15px;line-height:1.65;color:#444}
 /* form */
 .formbox{background:#fff;border:2px solid var(--ink);border-radius:22px;padding:24px 20px;box-shadow:8px 8px 0 var(--y)}
 label.f{display:block;font-weight:800;font-size:15px;margin:16px 0 6px}
@@ -86,15 +86,24 @@ footer a{color:#555}
 html.embed .bar{display:none}
 html.embed body{padding-bottom:0}
 .btn.kk{background:#FEE500;color:#191919}
-.contact{display:grid;gap:12px}
-.cbox{display:flex;flex-direction:column;align-items:center;gap:4px;padding:24px 16px;border-radius:20px;text-decoration:none;color:var(--ink);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
-.cbox .ic{font-size:30px}
-.cbox b{font-size:21px;font-weight:900}
-.cbox small{font-size:15px;color:#444;font-weight:700}
+.contact{display:grid;gap:14px}
+.cbox{display:flex;align-items:center;gap:16px;padding:20px 18px;border-radius:18px;text-decoration:none;color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.cbox:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.cbox .ic{flex:0 0 52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.cbox .ic svg{width:26px;height:26px}
+.cbox .tx{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
+.cbox b{font-size:19px;font-weight:800;line-height:1.3;letter-spacing:-.3px}
+.cbox small{font-size:14.5px;color:#4a4a4a;font-weight:600;line-height:1.4}
+.cbox .arw{flex:0 0 22px;width:22px;height:22px;opacity:.75}
 .cbox.kakao{background:#FEE500}
+.cbox.kakao .ic{background:#191919}.cbox.kakao .ic svg{fill:#FEE500}
 .cbox.tel{background:#fff}
-.cnote{text-align:center;font-size:14.5px;color:var(--muted);margin-top:18px}
-.promise-mini{margin-top:16px;display:inline-block;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:10px 14px;font-size:15px;font-weight:700}
+.cbox.tel .ic{background:var(--y)}.cbox.tel .ic svg{fill:var(--ink)}
+.cbox.tel small{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:.3px}
+.cnote{text-align:center;font-size:14.5px;line-height:1.7;color:var(--muted);margin-top:20px}
+.bi{display:inline-flex;width:20px;height:20px;font-style:normal}
+.bi svg{width:100%;height:100%;fill:currentColor}
+.promise-mini{margin-top:18px;display:inline-block;line-height:1.5;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:10px 14px;font-size:15px;font-weight:700}
 .promise-mini b{background:linear-gradient(transparent 58%,var(--y) 58%)}
 .promise{background:var(--y);border-radius:24px;padding:28px 22px;text-align:center}
 .promise .big{font-size:30px;font-weight:900;line-height:1.3;letter-spacing:-.5px;margin:10px 0 14px}
@@ -116,8 +125,8 @@ html.embed body{padding-bottom:0}
   <div class="promise-mini">월 12편 합산 조회수 <b>10만 회 미만이면 100% 환불</b></div>
   <div class="phone"><div class="screen"><div class="play"></div>우리 가게<br>첫 릴스</div><div class="chip c1">문의 +1</div><div class="chip c2">방문 예약</div></div>
   <div class="btns">
-    <a class="btn kk" href="https://open.kakao.com/o/sb0KsqHh" target="_blank" rel="noopener">💬 카톡으로 무료 상담</a>
-    <a class="btn sub" href="tel:01034908733">📞 전화 상담 010-3490-8733</a>
+    <a class="btn kk" href="https://open.kakao.com/o/sb0KsqHh" target="_blank" rel="noopener"><i class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-.9 3.4c-.1.4.3.7.6.5l4-2.7c.6.1 1.1.1 1.7.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></i>카톡으로 무료 상담</a>
+    <a class="btn sub" href="tel:01034908733"><i class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></i>전화 상담 010-3490-8733</a>
   </div>
 </div></section>
 
@@ -194,10 +203,10 @@ html.embed body{padding-bottom:0}
   <p class="eyebrow">CONTACT</p>
   <h2>무료 상담,<br>편한 방법으로 연락 주세요</h2>
   <div class="contact">
-    <a class="cbox kakao" href="https://open.kakao.com/o/sb0KsqHh" target="_blank" rel="noopener"><span class="ic">💬</span><b>카톡으로 상담하기</b><small>지금 바로 메시지 남기기</small></a>
-    <a class="cbox tel" href="tel:01034908733"><span class="ic">📞</span><b>전화로 바로 상담</b><small>010-3490-8733</small></a>
+    <a class="cbox kakao" href="https://open.kakao.com/o/sb0KsqHh" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-.9 3.4c-.1.4.3.7.6.5l4-2.7c.6.1 1.1.1 1.7.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></span><span class="tx"><b>카톡으로 상담하기</b><small>편하게 메시지 남겨 주세요</small></span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="cbox tel" href="tel:01034908733"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span><span class="tx"><b>전화로 바로 상담</b><small>010-3490-8733</small></span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
-  <p class="cnote">가게 이름, 업종, 지역을 함께 알려 주시면<br>더 빠르게 안내해 드려요.</p>
+  <p class="cnote">가게 이름 · 업종 · 지역을 함께 알려 주시면<br>더 빠르게 안내해 드려요.</p>
 </div></section>
 </main>
 
@@ -207,8 +216,8 @@ html.embed body{padding-bottom:0}
 </footer>
 
 <nav class="bar">
-  <a class="btn sub" href="tel:01034908733">📞 전화 상담</a>
-  <a class="btn kk" href="https://open.kakao.com/o/sb0KsqHh" target="_blank" rel="noopener">💬 카톡 상담</a>
+  <a class="btn sub" href="tel:01034908733"><i class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></i>전화 상담</a>
+  <a class="btn kk" href="https://open.kakao.com/o/sb0KsqHh" target="_blank" rel="noopener"><i class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-.9 3.4c-.1.4.3.7.6.5l4-2.7c.6.1 1.1.1 1.7.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></i>카톡 상담</a>
 </nav>
 
 <script>
