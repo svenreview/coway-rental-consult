@@ -1,6 +1,11 @@
 // 잘파는 연구소 서울지사 · 인스타 릴스 대행 상담 신청 받기 (2026-12-19)
-// 코웨이 상담 DB(Supabase·노션)에는 저장하지 않는다. 담당자 텔레그램 알림과 메일로만 보낸다.
-// 사용하는 환경변수(코웨이 접수와 같은 값): TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, RESEND_API_KEY, NOTIFY_EMAIL, NOTIFY_FROM
+// 코웨이 상담 DB(Supabase)에는 저장하지 않는다. 노션 「📥 릴스 대행 고객 DB > 릴스 상담 신청」 표에 한 줄씩 남기고, 메일·텔레그램으로 알린다. (2026-12-20)
+// 사용하는 환경변수(코웨이 접수와 같은 값): NOTION_TOKEN, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, RESEND_API_KEY, NOTIFY_EMAIL
+// 노션 표 ID는 비밀값이 아니라서 코드에 둔다. 바꾸려면 환경변수 NOTION_JALPA_DB 로 덮어쓴다.
+const JALPA_DB = process.env.NOTION_JALPA_DB || '9bb1f7e1-8cb4-4a2f-bfaf-d4b34f085832';
+const BIZ = ['의류', '미용·뷰티', '맛집·외식', '보험', '전문직', '기타'];
+const PLANS = ['아직 모르겠어요', 'A · 셀프 촬영', 'B · 올인원'];
+const PLAN_DETAIL = { 'A · 셀프 촬영': '기획·대본·콘티, 편집 12편, 프로필 퍼널 세팅', 'B · 올인원': 'A의 전부 + 촬영 디렉팅, 풀 퍼널·DM 스크립트, 성과 리포트' };
 const clip = (v, n) => String(v ?? '').trim().slice(0, n);
 
 const ORIGINS = ['https://ksven.kr', 'https://www.ksven.kr', 'https://www.coway-rental.com'];
@@ -22,25 +27,25 @@ module.exports = async (req, res) => {
     region: clip(b.region, 50),
     insta: clip(b.insta, 100),
     status: clip(b.status, 40),
+    biz: BIZ.includes(b.biz) ? b.biz : '',
+    plan: PLANS.includes(b.plan) ? b.plan : '',
     needs: Array.isArray(b.needs) ? b.needs.slice(0, 8).map(x => clip(x, 30)).filter(Boolean).join(', ') : '',
     message: clip(b.message, 1000),
     consent: b.consent === true,
   };
   const utm = b.utm && typeof b.utm === 'object' ? b.utm : {};
   const src = utm.utm_source ? [utm.utm_source, utm.utm_medium, utm.utm_campaign, utm.utm_content].map(v => clip(v, 60)).filter(Boolean).join(' / ') : (clip(utm.referrer, 120) || '직접 방문');
-  if (!row.name || !row.contact) return res.status(400).json({ error: '이름과 연락처를 적어 주세요' });
+  if (!row.name || !row.contact) return res.status(400).json({ error: '상호/성함과 연락처를 적어 주세요' });
   if (!row.consent) return res.status(400).json({ error: '개인정보 수집·이용에 동의해 주세요' });
 
   const lines = [
     '📸 [잘파연] 인스타 릴스 상담 신청',
     '',
-    `이름: ${row.name}`,
+    `상호 / 성함: ${row.name}`,
     `연락처: ${row.contact}`,
-    `가게·업종: ${row.shop || '-'}`,
-    `지역: ${row.region || '-'}`,
+    `업종: ${row.biz || row.shop || '-'}`,
+    `관심 플랜: ${row.plan ? row.plan + (PLAN_DETAIL[row.plan] ? ' (' + PLAN_DETAIL[row.plan] + ')' : '') : '-'}`,
     `인스타 계정: ${row.insta || '-'}`,
-    `지금 인스타 상황: ${row.status || '-'}`,
-    `맡기고 싶은 일: ${row.needs || '-'}`,
     '',
     `문의: ${row.message || '(없음)'}`,
     `유입: ${src}`,
@@ -52,7 +57,7 @@ module.exports = async (req, res) => {
     '잘파는 연구소 서울지사 010-3490-8733',
   ];
   const text = lines.join('\n');
-  const results = await Promise.allSettled([telegram(text), mail(row.name, text)]);
+  const results = await Promise.allSettled([notionSave(row, src), mail(row.name, text), telegram(text)]);
   const sent = results.some(r => r.status === 'fulfilled' && r.value === true);
   if (!sent) {
     console.error('jalpa-inquiry: 알림 전송 실패', results.map(r => r.reason || r.value));
@@ -60,6 +65,33 @@ module.exports = async (req, res) => {
   }
   return res.status(200).json({ ok: true });
 };
+
+// 노션 「릴스 상담 신청」 표에 한 줄 저장. 노션 연결 '코웨이 상담 접수 저장'에 이 표 권한을 줬다.
+async function notionSave(row, src) {
+  const token = process.env.NOTION_TOKEN;
+  if (!token) return false;
+  const txt = v => [{ text: { content: String(v || '').slice(0, 1900) } }];
+  const isTest = /test|테스트/i.test(`${row.name} ${src}`);
+  const properties = {
+    '상호 / 성함': { title: txt(row.name) },
+    '접수 시각': { date: { start: new Date().toISOString() } },
+    '연락처': { rich_text: txt(row.contact) },
+    '인스타그램 계정': { rich_text: txt(row.insta) },
+    '문의 내용': { rich_text: txt(row.message) },
+    '유입 경로': { rich_text: txt(src) },
+    '상태': { select: { name: isTest ? '테스트' : '새 문의' } },
+  };
+  if (row.biz) properties['업종'] = { select: { name: row.biz } };
+  if (row.plan) properties['관심 플랜'] = { select: { name: row.plan } };
+  const r = await fetch('https://api.notion.com/v1/pages', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Notion-Version': '2022-06-28', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ parent: { database_id: JALPA_DB }, properties }),
+    signal: AbortSignal.timeout(6000),
+  });
+  if (!r.ok) console.error('notion', r.status, await r.text().catch(() => ''));
+  return r.ok;
+}
 
 async function telegram(text) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
