@@ -284,6 +284,43 @@ details p{padding:0 0 24px;color:var(--mute)}
 .contact-box p{color:#c9ccd6;font-size:.95rem}
 html.embed .float-cta{display:none}
 html.embed .nav{position:absolute}
+
+/* ===== 레이아웃 다듬기 v2 ===== */
+h2{line-height:1.32;letter-spacing:-.025em}
+.sub{line-height:1.7}
+.hero-note{display:inline-flex;align-items:flex-start;gap:8px;margin-top:24px;padding:10px 16px;border:1px solid rgba(255,212,0,.35);background:rgba(255,212,0,.07);border-radius:12px;color:#efe3a0;font-size:.9rem;line-height:1.5}
+.hero-note::before{content:"✓";color:var(--y);font-weight:900}
+.amount.ask{font-size:1.55rem;letter-spacing:-.02em;margin:10px 0 22px;color:#fff}
+.plan.best .amount.ask{color:var(--y)}
+.guarantee{padding:40px 30px 36px}
+.g-top{letter-spacing:.14em;font-size:.95rem}
+.g-sign{text-align:center;padding:0;margin-top:20px;line-height:1.6}
+.guarantee{overflow:visible}
+.stamp{top:-24px;right:14px;bottom:auto;width:68px;height:68px;font-size:.74rem;background:#f8f5ea;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.reel-more{display:none;margin:22px auto 0;padding:13px 26px;border-radius:99px;border:1.5px solid #3a3c44;background:transparent;color:#fff;font-weight:700;font-size:.95rem;cursor:pointer}
+.reel-more:hover{border-color:var(--y);color:var(--y)}
+@media (max-width:720px){
+  .sec{padding:68px 0}
+  .hero-note{display:flex}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;margin:24px -20px 18px;padding:0 20px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:0 0 auto}
+  .reel-grid{grid-template-columns:repeat(3,1fr);gap:8px}
+  .reel-grid .chip{font-size:.66rem;padding:2px 7px}
+  .reel-grid.collapsed .reel:nth-child(n+10){display:none}
+  .reel-grid.collapsed + .reel-more{display:block}
+  .pain-grid{gap:12px;margin-top:32px}
+  .pain-grid article{padding:22px 22px 24px}
+  .pain-grid h3{font-size:1.2rem;margin:6px 0 6px}
+  .steps6{margin-top:34px}
+  .process-head .btn{margin-top:22px}
+  .about-photo{aspect-ratio:1/1;max-width:none}
+  .about-photo img{height:94%}
+  .price-grid{gap:14px;margin-top:32px}
+  .plan{padding:28px 24px}
+  .faq h2{margin-bottom:18px}
+  .footer{padding-bottom:110px}
+}
 </style>
 </head>
 <body>
@@ -314,7 +351,7 @@ html.embed .nav{position:absolute}
         <a class="btn" href="#contact">무료 상담 신청</a>
         <a class="btn btn-ghost" href="#results">성과 먼저 보기</a>
       </div>
-      <p class="hero-note">선착순 10분 한정 · 12편 합산 조회수 10만 회 안 나오면 전액 환불</p>
+      <p class="hero-note"><span><b>선착순 10분 한정 프로모션</b><br>12편 합산 조회수 10만 회가 안 나오면 전액 환불</span></p>
     </div>
     <div class="hero-reels" id="heroReels" aria-hidden="true"></div>
   </div>
@@ -656,6 +693,16 @@ function countUp(el) {
 }
 
 
+
+/* 레이아웃 다듬기 v2: 모바일 릴스 9개만 먼저 */
+(function(){
+  var g=document.getElementById('reelGrid'); if(!g) return;
+  var more=document.createElement('button'); more.type='button'; more.className='reel-more'; g.after(more);
+  function upd(){ var n=g.children.length; g.classList.toggle('collapsed', n>9 && !g.dataset.open); more.textContent='릴스 '+(n-9)+'개 더 보기'; if(n<=9) g.classList.remove('collapsed'); }
+  more.addEventListener('click',function(){ g.dataset.open='1'; g.classList.remove('collapsed'); window.dispatchEvent(new Event('resize')); });
+  document.getElementById('tabs').addEventListener('click',function(){ delete g.dataset.open; setTimeout(function(){upd(); window.dispatchEvent(new Event('resize'));},0); });
+  upd();
+})();
 </script>
 <script>
 (function(){ if (window.self === window.top) return;
