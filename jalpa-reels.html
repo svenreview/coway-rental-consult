@@ -560,7 +560,7 @@ const A = "https://jalpaneun-reels.vercel.app/";
 /* ================================ */
 
 const $ = (s, p = document) => p.querySelector(s);
-const $ = (s, p = document) => [...p.querySelectorAll(s)];
+const $$ = (s, p = document) => [...p.querySelectorAll(s)];
 const insta = id => `https://www.instagram.com/reel/${id}/`;
 
 /* 카드 */
@@ -584,7 +584,7 @@ const cats = ["전체", ...new Set(REELS.map(r => r.cat))];
 const grid = $("#reelGrid"), tabs = $("#tabs");
 function draw(cat) {
   grid.replaceChildren(...REELS.filter(r => cat === "전체" || r.cat === cat).map(r => reelCard(r)));
-  $("button", tabs).forEach(b => b.setAttribute("aria-selected", b.dataset.cat === cat));
+  $$("button", tabs).forEach(b => b.setAttribute("aria-selected", b.dataset.cat === cat));
 }
 cats.forEach(c => {
   const b = document.createElement("button");
@@ -637,14 +637,14 @@ burger.onclick = () => { const o = menu.classList.toggle("open"); burger.setAttr
 menu.addEventListener("click", e => { if (e.target.tagName === "A") { menu.classList.remove("open"); burger.setAttribute("aria-expanded", false); } });
 
 /* 등장·숫자 */
-$(".sec h2, .sec .sub, .pain-grid article, .steps6 li, .proc-list li, .plan, .guarantee, .fit-grid>div, .gallery figure").forEach(el => el.classList.add("reveal"));
+$$(".sec h2, .sec .sub, .pain-grid article, .steps6 li, .proc-list li, .plan, .guarantee, .fit-grid>div, .gallery figure").forEach(el => el.classList.add("reveal"));
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   e.target.classList.add("in");
   if (e.target.dataset.count) countUp(e.target);
   io.unobserve(e.target);
 }), { threshold: .15 });
-$(".reveal, [data-count]").forEach(el => io.observe(el));
+$$(".reveal, [data-count]").forEach(el => io.observe(el));
 function countUp(el) {
   const to = +el.dataset.count, t0 = performance.now(), dur = 1200;
   if (matchMedia("(prefers-reduced-motion:reduce)").matches) { el.textContent = to.toLocaleString(); return; }
