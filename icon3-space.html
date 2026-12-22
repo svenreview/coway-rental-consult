@@ -151,7 +151,60 @@ details p{margin-top:10px;color:var(--soft);line-height:1.65;font-size:14.5px}
 .dstat span{display:block;white-space:nowrap;letter-spacing:-.03em;font-size:11px;color:rgba(255,255,255,.75)}
 .dstat b{display:block;font-size:15px;font-weight:900;margin-top:3px}
 .dstat .me b{color:#7fd3ff}
-.dstat small{display:block;font-size:11.5px;color:rgba(255,255,255,.7);margin-top:2px}/* 간격 정리: 내용을 한 덩어리로 모아 가운데 배치 */
+.dstat small{display:block;font-size:11.5px;color:rgba(255,255,255,.7);margin-top:2px}/* ===== 전문가 피드백 반영: 타이포·간격 ===== */
+body{word-break:keep-all;overflow-wrap:break-word;line-height:1.6}
+section{padding:64px 24px}
+.eyebrow{font-size:13px;font-weight:700;color:var(--blue);letter-spacing:.02em;margin-bottom:10px}
+section h2{font-size:27px;line-height:1.36;letter-spacing:-.035em}
+section .lead{font-size:15.5px;line-height:1.65;margin-top:12px;color:var(--soft)}
+h3.sub{font-size:19px;font-weight:900;letter-spacing:-.03em;margin-top:44px;line-height:1.4}
+h3.sub+.lead{margin-top:6px}
+figure.pic{position:relative;margin:20px 0 0;border-radius:18px;overflow:hidden}
+figure.pic img{display:block;width:100%}
+figure.pic figcaption{position:absolute;left:12px;bottom:12px;font-size:12px;font-weight:700;background:rgba(255,255,255,.92);color:var(--navy);padding:5px 9px;border-radius:8px}
+.pl{position:absolute;top:10px;font-size:11.5px;font-weight:700;color:#fff;padding:5px 9px;border-radius:8px;background:rgba(13,36,64,.8)}
+.pl.l{left:10px;background:linear-gradient(100deg,#126ED6,#5E55D3)}.pl.r{right:10px}
+.aimark{position:absolute;right:8px;bottom:8px;font-size:10px;color:#fff;background:rgba(0,0,0,.45);padding:3px 6px;border-radius:6px}
+.cap{font-size:13px;line-height:1.6;color:var(--soft);margin-top:10px}
+.spec{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.spec div{background:var(--tile);border-radius:14px;padding:12px 8px;text-align:center}
+.spec span{display:block;font-size:12.5px;color:var(--soft)}
+.spec b{display:block;font-size:20px;font-weight:900;margin-top:2px}
+.chk{margin-top:16px;gap:10px}
+.chk div{padding:16px 16px;align-items:flex-start}
+.chk b{font-size:16px;line-height:1.4}.chk span{display:block;margin-top:3px;font-size:14px;line-height:1.55}
+.lbl{font-size:14px;margin-top:22px;margin-bottom:0}
+.seg{margin-top:8px;gap:8px}
+.seg.g2{display:grid;grid-template-columns:1fr 1fr}
+.calc{margin-top:20px;padding:20px}
+.barrow{margin:0 0 16px}
+.save{padding:16px;border-radius:14px;background:#EAF6FF;line-height:1.5}
+.save div{display:flex;justify-content:space-between;align-items:baseline;font-size:14.5px;padding:3px 0}
+.save div b{font-size:17px;color:#126ED6;font-weight:900}
+.save div.neg b{color:var(--soft)}
+.save p{font-size:13.5px;color:var(--soft);margin-top:8px;padding-top:8px;border-top:1px solid #d3e6f5}
+.save p b{color:var(--ink)}
+.basis{margin-top:14px;border:0;padding:0}
+.basis summary{font-size:13.5px;font-weight:500;color:var(--soft);justify-content:flex-start;gap:6px}
+.basis p{font-size:12.5px;line-height:1.6;margin-top:6px}
+.flow{list-style:none;margin-top:22px;counter-reset:f;display:grid;gap:0}
+.flow li{counter-increment:f;position:relative;padding:0 0 22px 46px}
+.flow li:before{content:counter(f);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:900;font-size:14px;display:grid;place-items:center}
+.flow li:after{content:"";position:absolute;left:14.5px;top:34px;bottom:4px;width:1px;background:var(--line)}
+.flow li:last-child{padding-bottom:0}.flow li:last-child:after{display:none}
+.flow b{display:block;font-size:16.5px;line-height:1.4;padding-top:3px}
+.flow span{display:block;font-size:14.5px;color:var(--soft);line-height:1.6;margin-top:3px}
+.faq{margin-top:18px}
+.faq details{padding:18px 2px}
+.faq summary{font-size:16px;line-height:1.45}
+.faq details p{font-size:14.5px;line-height:1.7}
+.last{padding:60px 24px 64px}
+.last h2{font-size:25px}
+.lastsub{font-size:13px;color:rgba(255,255,255,.65);margin-top:12px}
+.foot{font-size:11.5px;line-height:1.7;padding:24px 24px 110px}
+.dock{position:fixed;left:50%;bottom:0;transform:translate(-50%,110%);width:100%;max-width:480px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);box-shadow:0 -6px 20px rgba(13,36,64,.12);transition:transform .3s;z-index:50}
+.dock.show{transform:translate(-50%,0)}
+.dock .btn{height:54px;font-size:17px}/* 간격 정리: 내용을 한 덩어리로 모아 가운데 배치 */
 .scene{justify-content:center;gap:0;padding:96px 24px 176px}
 .scene>*{margin-top:0}
 .scene .k{margin-bottom:10px}
@@ -182,7 +235,7 @@ section h2{line-height:1.32}
   <div class="scene bg1" data-tab="자리">
     <div class="k rise d1">원룸 · 오피스텔 · 신혼집</div>
     <h1 class="rise d2">주방이 좁아서<br>정수기 놓을 자리,<br><em>포기하셨죠?</em></h1>
-    <div class="chips rise d3"><span>상판이 좁아요</span><span>전자레인지도 겨우</span><span>생수만 쌓여요</span></div>
+    <p class="s rise d3">가로 16cm, 깊이 38.5cm 정수기라면 들어가요.</p><div class="chips rise d4"><span>상판이 좁아요</span><span>생수만 쌓여요</span></div>
     <div class="prod rise float"><img src="https://www.coway-rental.com/assets/ic-hero.jpg" alt="코웨이 아이콘 정수기 3"></div>
   </div>
 
@@ -245,30 +298,41 @@ section h2{line-height:1.32}
 </header>
 
 <!-- 설치 사진 -->
-<section>
+<section id="space">
+  <p class="eyebrow">자리 확인</p>
   <h2>이 정도 자리면<br><em>충분해요</em></h2>
-  <p class="lead">가로 16cm라 원룸, 오피스텔, 사무실 탕비실처럼 상판이 좁은 곳에도 놓기 좋아요.</p>
-  <div class="pic"><img src="https://www.coway-rental.com/assets/ic-kitchen.jpg" alt="좁은 주방 상판에 설치된 아이콘 정수기 3"></div>
-  <p class="cap">실제 설치 사진</p>
-  <div class="pic"><img src="https://www.coway-rental.com/assets/ic-16cm.jpg" alt="가로 16cm 아이콘 정수기 3"></div>
-    <p class="lbl" style="margin-top:28px;font-size:17px">가로만 보면 안 돼요. 깊이도 38.5cm</p>
-  <div class="pic" style="position:relative"><img src="/icon3-depth-v2.jpg" alt="아이콘 정수기 3과 깊이가 깊은 다른 슬림 정수기 비교"><span style="position:absolute;left:10px;top:10px;font-size:12px;font-weight:700;color:#fff;padding:5px 9px;border-radius:8px;background:linear-gradient(100deg,#126ED6,#5E55D3)">아이콘 정수기 3 · 깊이 38.5cm</span><span style="position:absolute;right:10px;top:10px;font-size:12px;font-weight:700;color:#fff;padding:5px 9px;border-radius:8px;background:rgba(13,36,64,.8)">다른 정수기 · 약 50cm</span><span style="position:absolute;right:8px;bottom:8px;font-size:10px;color:#fff;background:rgba(0,0,0,.45);padding:3px 6px;border-radius:6px">AI 연출 이미지</span></div>
-  <p class="cap">싱크대 상판 깊이 60cm 기준, 아이콘 정수기 3은 앞 공간이 21.5cm 남아요. 깊이 50cm 가까운 정수기는 약 10cm만 남아요.</p>
+  <p class="lead">원룸, 오피스텔, 사무실 탕비실처럼 상판이 좁은 곳에도 들어가요.</p>
+
+  <figure class="pic"><img src="https://www.coway-rental.com/assets/ic-kitchen.jpg" alt="좁은 주방 상판에 설치된 아이콘 정수기 3" loading="lazy"><figcaption>실제 설치 사진</figcaption></figure>
+
+  <div class="spec">
+    <div><span>가로</span><b>16cm</b></div>
+    <div><span>깊이</span><b>38.5cm</b></div>
+    <div><span>높이</span><b>36.8cm</b></div>
+  </div>
+
+  <h3 class="sub">가로만 보면 안 돼요</h3>
+  <p class="lead">깊이가 얕아서 앞에 도마 놓을 자리가 남아요.</p>
+  <figure class="pic"><img src="/icon3-depth-v2.jpg" alt="아이콘 정수기 3과 깊이가 깊은 다른 슬림 정수기 비교" loading="lazy"><span class="pl l">아이콘 정수기 3 · 깊이 38.5cm</span><span class="pl r">다른 정수기 · 약 50cm</span><span class="aimark">AI 연출 이미지</span></figure>
+  <p class="cap">싱크대 상판 깊이 60cm 기준, 앞 공간이 21.5cm 남아요. 깊이 50cm 가까운 정수기는 약 10cm만 남아요.</p>
+
+  <h3 class="sub">상담 전에 이 3가지만 봐 주세요</h3>
   <div class="chk">
-    <div><i>1</i><p><b>가로 16cm, 깊이 38.5cm</b><span>놓을 자리 폭과 깊이를 재서 알려 주세요. 들어가는지 먼저 확인해 드려요.</span></p></div>
-    <div><i>2</i><p><b>콘센트 위치</b><span>가까운 콘센트가 있는지 사진 한 장이면 돼요.</span></p></div>
-    <div><i>3</i><p><b>물 연결</b><span>싱크대 아래 수도에서 연결해요. 설치는 코웨이 기사님이 해요.</span></p></div>
+    <div><i>1</i><p><b>놓을 자리 폭과 깊이</b><span>줄자로 재서 알려 주시면 들어가는지 먼저 확인해 드려요.</span></p></div>
+    <div><i>2</i><p><b>콘센트 위치</b><span>가까운 곳에 콘센트가 있는지 사진 한 장이면 돼요.</span></p></div>
+    <div><i>3</i><p><b>싱크대 아래 수도</b><span>여기서 물을 연결해요. 설치는 코웨이 기사님이 해요.</span></p></div>
   </div>
 </section>
 
 <!-- 비교 계산기 -->
 <section class="tile" id="calc">
-  <h2>생수값 vs 아이콘 정수기 3<br><em>한 달 얼마 차이?</em></h2>
+  <p class="eyebrow">비용 비교</p>
+  <h2>생수값과 비교하면<br><em>한 달 얼마 차이?</em></h2>
   <p class="lead">식구 수와 모델을 눌러 보세요.</p>
   <p class="lbl">식구 수</p>
   <div class="seg" id="fam"><button data-n="1" aria-pressed="true">1인</button><button data-n="2">2인</button><button data-n="3">3인</button><button data-n="4">4인</button></div>
   <p class="lbl">모델 · 관리 (7년 약정)</p>
-  <div class="seg" id="mdl" style="display:grid;grid-template-columns:1fr 1fr">
+  <div class="seg g2" id="mdl">
     <button data-p="28900" aria-pressed="true">냉온정 자가</button><button data-p="26900">냉정 자가</button><button data-p="31900">냉온정 방문</button><button data-p="29900">냉정 방문</button>
   </div>
   <p class="lbl">제휴카드 할인</p>
@@ -280,17 +344,36 @@ section h2{line-height:1.32}
     <div class="save" id="save"></div>
     <label class="pin">2L 생수 1병 가격 <input id="price" type="number" inputmode="numeric" value="400" min="0" step="10">원</label>
   </div>
-  <p class="small">계산 기준: 1인 하루 2L(2L 1병), 한 달은 1년을 12로 나눈 값, 10원 아래는 버려요. 병 가격 400원은 예시예요. 정수기 금액은 2026년 12월 아이콘 정수기 3 신규 렌탈 7년 약정 월 렌탈료이고, 처음 12개월 월 1만원은 12월 신규 렌탈 혜택이에요(대상·기간은 상담 때 확인). 제휴카드 할인은 카드사·전월 실적에 따라 달라요. 예: 우리카드 ICON 전월 30만원 이용 시 월 2만원, 150만원 이용 시 월 3만원(최대 60회). 렌탈등록비 10만원은 면제 여부를 상담 때 안내해요.</p>
+  <details class="basis"><summary>계산 기준 보기</summary>
+    <p>1인 하루 2L(2L 1병), 한 달은 1년을 12로 나눈 값, 10원 아래는 버려요. 병 가격 400원은 예시예요.</p>
+    <p>정수기 금액은 2026년 12월 아이콘 정수기 3 신규 렌탈 7년 약정 월 렌탈료예요. 처음 12개월 월 1만원은 12월 신규 렌탈 혜택이에요(대상·기간은 상담 때 확인).</p>
+    <p>제휴카드 할인은 카드사와 전월 실적에 따라 달라요. 예: 우리카드 ICON 전월 30만원 이용 시 월 2만원, 150만원 이용 시 월 3만원(최대 60회).</p>
+    <p>렌탈등록비 10만원은 면제 여부를 상담 때 안내해요.</p>
+  </details>
 </section>
 
-<section id="faq">
+<!-- 진행 순서 -->
+<section id="flow">
+  <p class="eyebrow">진행 순서</p>
+  <h2>상담만 받아도<br><em>괜찮아요</em></h2>
+  <ol class="flow">
+    <li><b>상담 신청</b><span>이름과 연락처만 남기면 끝이에요.</span></li>
+    <li><b>담당자 연락</b><span>확인 후 가능한 한 당일에 연락드려요.</span></li>
+    <li><b>자리·요금 비교</b><span>놓을 자리를 확인하고, 모델·관리 방식별 월 렌탈료와 총비용, 해지 조건까지 비교해 드려요.</span></li>
+    <li><b>원하실 때만 설치</b><span>계약 후 설치까지 평균 3~7일, 코웨이 설치 기사님이 방문해요.</span></li>
+  </ol>
+</section>
+
+<section class="tile" id="faq">
+  <p class="eyebrow">자주 묻는 질문</p>
   <h2>상담 전에<br><em>많이 물어보세요</em></h2>
-  <div style="margin-top:14px">
+  <div class="faq">
     <details><summary>오피스텔인데 설치할 수 있나요?</summary><p>대부분 싱크대 아래 수도에서 연결해요. 놓을 자리와 싱크대 아래 사진을 보내 주시면 설치 가능 여부를 먼저 확인해 드려요.</p></details>
     <details><summary>1만원 기간이 끝나면 얼마예요?</summary><p>13개월부터는 약정 월 렌탈료가 청구돼요. 냉온정 자가관리 7년이면 월 28,900원이고, 제휴카드 실적을 채우면 그만큼 더 할인돼요. 계약 전에 기간별 금액을 나눠서 보여 드려요.</p></details>
+    <details><summary>렌탈료 말고 드는 비용이 있나요?</summary><p>렌탈등록비 10만원이 있어요. 면제 여부는 상담 때 확인해 드려요. 그 밖에 드는 비용도 계약 전에 모두 안내해 드려요.</p></details>
     <details><summary>제휴카드는 꼭 만들어야 하나요?</summary><p>아니요. 카드 없이도 렌탈할 수 있어요. 지금 쓰시는 카드 사용액을 알려 주시면 카드를 만드는 게 이득인지 같이 계산해 드려요.</p></details>
     <details><summary>방문관리와 자가관리는 뭐가 달라요?</summary><p>방문관리는 4개월마다 기사님이 찾아와 필터를 바꿔 드리고, 자가관리는 6개월마다 필터를 받아 직접 바꾸는 방식이에요.</p></details>
-    <details><summary>약정 중에 이사 가면요?</summary><p>이사할 때는 코웨이에 이전 설치를 신청하시면 돼요. 이전 설치 비용과 중도 해지 비용은 계약 전에 함께 안내해 드려요.</p></details>
+    <details><summary>약정 중에 이사 가면요?</summary><p>코웨이에 이전 설치를 신청하시면 돼요. 이전 설치 비용과 중도 해지 비용은 계약 전에 함께 안내해 드려요.</p></details>
   </div>
 </section>
 
@@ -298,9 +381,12 @@ section h2{line-height:1.32}
   <h2>우리 집 자리에 맞는지,<br>요금은 얼마인지 한 번에</h2>
   <p class="above">아래 버튼을 클릭하세요.</p>
   <a class="btn" href="https://www.coway-rental.com/consult.html">우리 집 자리·요금 상담</a>
+  <p class="lastsub">코웨이 렌탈 상담 010-3490-8733</p>
 </section>
-<p class="foot">제품 크기·기능은 코웨이 아이콘 정수기 3(CHP-7220N·CP-7220N) 공식 자료 기준이에요. 월 렌탈료는 2026년 12월 신규 렌탈 약정가이며, 12월 혜택과 제휴카드 할인은 제품·약정·고객 유형·카드 실적에 따라 적용 여부가 달라요. 최종 금액은 상담 때 확인해 드려요. 코웨이 렌탈 상담 010-3490-8733</p>
+<p class="foot">제품 크기·기능은 코웨이 아이콘 정수기 3(CHP-7220N·CP-7220N) 제품 자료 기준이에요. 월 렌탈료는 2026년 12월 신규 렌탈 약정가이며, 12월 혜택과 제휴카드 할인은 제품·약정·고객 유형·카드 실적에 따라 적용 여부가 달라요. 최종 금액은 상담 때 확인해 드려요.</p>
 </div>
+
+<div class="dock" id="dock"><a class="btn" href="https://www.coway-rental.com/consult.html">우리 집 자리·요금 상담</a></div>
 
 <script>
 (()=>{
@@ -320,13 +406,15 @@ section h2{line-height:1.32}
 (()=>{
   let n=1,P=28900,C=20000;const T=v=>Math.floor(v/10)*10,W=v=>v.toLocaleString('ko-KR')+'원',$=id=>document.getElementById(id);
   function calc(){const price=Math.max(0,+$('price').value||0);const water=T(n*365*price/12);const p1=10000;const p2=Math.max(0,P-C);
-    const mx=Math.max(water,P,p1,1);$('vW').textContent=W(water);$('vP1').textContent=W(p1);$('vP2').textContent=W(p2);
+    const mx=Math.max(water,p1,p2,1);$('vW').textContent=W(water);$('vP1').textContent=W(p1);$('vP2').textContent=W(p2);
     $('lP2').textContent=C?'정수기 13개월부터 (카드 할인 후)':'정수기 13개월부터';
     $('bW').style.width=water/mx*100+'%';$('bP1').style.width=p1/mx*100+'%';$('bP2').style.width=p2/mx*100+'%';
-    const d=water-p2;$('save').innerHTML=d>0?`13개월부터 생수보다 <b>매달 ${W(d)}</b> 적게 내요.<br>1년이면 ${W(d*12)} 차이예요.`:`이 조건에선 생수가 매달 ${W(-d)} 더 적어요.<br>제휴카드나 다른 조건으로 줄일 수 있는지 상담 때 계산해 드려요.`}
+    const d1=water-p1,d2=water-p2;const line=(lab,d)=>d>0?`<div><span>${lab}</span><b>매달 ${W(d)} 적게</b></div>`:`<div class="neg"><span>${lab}</span><b>매달 ${W(-d)} 더</b></div>`;
+    $('save').innerHTML=line('처음 12개월',d1)+line('13개월부터',d2)+(d2>0?`<p>13개월부터 1년이면 <b>${W(d2*12)}</b> 차이예요.</p>`:`<p>제휴카드 실적이나 다른 조건으로 줄일 수 있는지 상담 때 계산해 드려요.</p>`)}
   const seg=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b);calc()});
   seg('fam',b=>n=+b.dataset.n);seg('mdl',b=>P=+b.dataset.p);seg('card',b=>C=+b.dataset.c);$('price').addEventListener('input',calc);calc();
 })();
+(()=>{const dock=document.getElementById('dock'),hero=document.getElementById('story'),last=document.querySelector('.last');let h=true,l=false;const u=()=>dock.classList.toggle('show',!h&&!l);new IntersectionObserver(e=>{h=e[0].isIntersecting;u()}).observe(hero);new IntersectionObserver(e=>{l=e[0].isIntersecting;u()}).observe(last);})();
 </script>
 </body>
 </html>
