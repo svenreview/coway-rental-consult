@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>가로 16cm 코웨이 아이콘 정수기 3 | 좁은 주방 맞춤 상담</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#143449;--soft:#5C7684;--line:#D9E8EE;--blue:#0896C8;--navy:#123463;--grad:linear-gradient(100deg,#126ED6,#5E55D3);--tile:#F3F9FF;--A:https://www.coway-rental.com/assets/}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans KR",system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+.wrap{max-width:480px;margin:0 auto}
+.story{position:relative;height:100svh;min-height:640px;max-height:880px;overflow:hidden;background:#0d2440;color:#fff;user-select:none}
+.bars{position:absolute;top:14px;left:14px;right:14px;display:flex;gap:5px;z-index:5}
+.bar{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#fff}
+.bar.done i{width:100%}
+.bar.on i{animation:fill 5s linear forwards}
+.story.paused .bar.on i{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
+.tabs{position:absolute;top:28px;left:0;right:0;display:flex;gap:6px;justify-content:center;z-index:5;padding:0 10px}
+.tabs button{font-family:inherit;font-size:12.5px;font-weight:500;color:rgba(255,255,255,.78);background:rgba(13,36,64,.45);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:7px 11px;cursor:pointer;backdrop-filter:blur(6px)}
+.tabs button[aria-current=true]{background:#fff;color:var(--navy);font-weight:700}
+.scene{position:absolute;inset:0;padding:84px 24px 168px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .45s}
+.scene.on{opacity:1;visibility:visible}
+.k{font-size:14px;font-weight:700;color:#8fd8f4}
+.scene h1,.scene h2{font-weight:900;font-size:33px;line-height:1.28;margin-top:8px;letter-spacing:-.03em}
+.scene h1 em,.scene h2 em{font-style:normal;background:linear-gradient(100deg,#7fd3ff,#b9a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.s{font-size:15px;line-height:1.6;color:rgba(255,255,255,.85);margin-top:10px}
+.rise{opacity:0;transform:translateY(22px)}
+.scene.on .rise{animation:rise .6s cubic-bezier(.2,.8,.2,1) forwards}
+.scene.on .d1{animation-delay:.1s}.scene.on .d2{animation-delay:.28s}.scene.on .d3{animation-delay:.48s}.scene.on .d4{animation-delay:.7s}.scene.on .d5{animation-delay:.95s}
+@keyframes rise{to{opacity:1;transform:none}}
+.bg1{background:radial-gradient(120% 70% at 80% 25%,#1f5fae 0%,#0d2440 62%)}
+.bg4{background:radial-gradient(120% 70% at 20% 30%,#0f6f97 0%,#0b2338 62%)}
+.bg5{background:radial-gradient(120% 70% at 50% 30%,#2a62c9 0%,#0d2440 65%)}
+/* 사진 배경 장면 */
+.photo{background:#0d2440}
+.photo .ph{position:absolute;left:0;right:0;bottom:0;height:62%;background-size:cover;background-position:center}
+.photo .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0d2440 0%,rgba(13,36,64,.15) 30%,rgba(13,36,64,0) 55%,rgba(9,24,44,.9) 100%)}
+.scene.on .ph{animation:kb 6s ease-out forwards}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+.photo .k,.photo h2,.photo .s{position:relative;z-index:2}
+.shot{margin-top:auto;position:relative;border-radius:18px;overflow:hidden;box-shadow:0 16px 30px rgba(0,0,0,.35)}.shot img{display:block;width:100%;aspect-ratio:4/3;max-height:34svh;object-fit:cover}.tag{position:absolute;left:12px;bottom:12px;font-size:12px;font-weight:700;background:rgba(255,255,255,.92);color:var(--navy);padding:6px 10px;border-radius:8px}
+/* 장면1 */
+.prod{margin:auto auto 0;width:66%;max-width:270px;position:relative}
+.prod img{width:100%;display:block;border-radius:50%;max-height:32svh;object-fit:contain}
+.scene.on .float{animation:rise .7s .4s cubic-bezier(.2,.8,.2,1) forwards,float 4s 1.2s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{font-size:13.5px;padding:8px 12px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
+/* 장면2 16cm 비교 */
+.cmp{display:flex;align-items:flex-end;gap:16px;margin-top:20px}
+.cmp div{text-align:center;font-size:12.5px;color:rgba(255,255,255,.8)}
+.cmp i{display:block;border-radius:6px;margin:0 auto 6px}
+.cmp .a4 i{width:84px;height:118px;border:2px dashed rgba(255,255,255,.55)}
+.cmp .ic i{width:64px;height:118px;background:linear-gradient(180deg,#fff,#dfe8f0)}
+.cmp b{display:block;font-size:20px;color:#fff;font-weight:900}
+/* 장면4 생수 */
+.vs{display:grid;gap:10px;margin-top:22px}
+.vs .r{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 16px}
+.vs .r>span{font-size:13px;color:rgba(255,255,255,.75)}
+.vs .r b{display:block;font-size:28px;font-weight:900;margin-top:2px}
+.vs .r small{font-size:13px;color:rgba(255,255,255,.7);font-weight:500}
+/* 장면5 혜택 */
+.steps{margin-top:18px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:6px 16px}
+.steps div{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:14.5px}
+.steps div:last-child{border:0}
+.steps b{font-size:19px;font-weight:900}
+.steps .hl b{font-size:30px;background:linear-gradient(100deg,#7fd3ff,#b9a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.note{font-size:11.5px;color:rgba(255,255,255,.6);margin-top:10px;line-height:1.5}
+.ctabar{position:absolute;left:0;right:0;bottom:0;padding:22px 20px calc(18px + env(safe-area-inset-bottom));z-index:6;background:linear-gradient(0deg,rgba(9,24,44,.97) 60%,rgba(9,24,44,0))}
+.above{text-align:center;font-size:14px;font-weight:700;margin-bottom:8px;color:#cfe9ff}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:58px;border:0;border-radius:16px;background:var(--grad);color:#fff;font-size:18px;font-weight:700;font-family:inherit;text-decoration:none;box-shadow:0 10px 24px rgba(18,110,214,.35)}
+.ctabar .btn{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.ctabar .sub{text-align:center;font-size:12px;color:rgba(255,255,255,.6);margin-top:8px}
+.tap{position:absolute;top:80px;bottom:170px;width:30%;z-index:4;background:none;border:0}
+.tap.l{left:0}.tap.r{right:0}
+/* 아래 섹션 */
+section{padding:54px 22px}
+section h2{font-size:26px;font-weight:900;line-height:1.35;letter-spacing:-.03em}
+section h2 em{font-style:normal;color:var(--blue)}
+.lead{color:var(--soft);font-size:15px;margin-top:8px;line-height:1.6}
+.tile{background:var(--tile)}
+.pic{margin-top:18px;border-radius:18px;overflow:hidden}
+.pic img{width:100%;display:block}
+.cap{font-size:12.5px;color:var(--soft);margin-top:8px}
+.lbl{font-size:13.5px;font-weight:700;margin-top:18px}
+.seg{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.seg button{flex:1;min-width:0;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:15px;font-weight:700;font-family:inherit;color:var(--ink);padding:0 4px}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.calc{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px}
+.barrow{margin:10px 0 14px}
+.barrow .t{display:flex;justify-content:space-between;font-size:14px}
+.barrow .t b{font-size:19px;font-weight:900}
+.track{height:12px;background:#EEF4F7;border-radius:99px;margin-top:6px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:99px;transition:width .5s}
+.w i{background:#9fb3bf}.p1 i{background:#5fc3e8}.p2 i{background:var(--grad)}
+.save{margin-top:6px;padding:14px;border-radius:14px;background:#EAF6FF;font-size:15px;line-height:1.55}
+.save b{color:#126ED6;font-size:18px}
+.pin{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--soft);margin-top:14px}
+.pin input{width:84px;height:36px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-size:15px;font-family:inherit}
+.small{font-size:12px;color:var(--soft);margin-top:10px;line-height:1.6}
+.chk{display:grid;gap:10px;margin-top:18px}
+.chk div{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.chk i{font-style:normal;font-weight:900;color:#fff;background:var(--navy);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:14px}
+.chk b{display:block;font-size:16px}.chk span{font-size:14px;color:var(--soft);line-height:1.55}
+details{border-bottom:1px solid var(--line);padding:16px 2px}
+summary{font-weight:700;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary:after{content:"+";color:var(--blue);font-weight:900}
+details[open] summary:after{content:"–"}
+details p{margin-top:10px;color:var(--soft);line-height:1.65;font-size:14.5px}
+.last{text-align:center;background:var(--navy);color:#fff}
+.last h2{color:#fff}
+.last .above{margin-top:18px}
+.foot{font-size:11.5px;color:var(--soft);padding:22px;line-height:1.65}
+.draft{position:fixed;top:8px;right:8px;z-index:99;background:#ff5a5a;color:#fff;font-size:11px;font-weight:700;padding:4px 8px;border-radius:6px}
+.size{margin-top:22px;display:grid;gap:12px}
+.sz{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center}
+.sz .nm{font-size:14px;color:rgba(255,255,255,.85)}
+.sz b{font-size:15px;font-weight:700;text-align:right}
+.sz .tr{grid-column:1/-1;grid-row:2;height:12px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.sz .tr i{display:block;height:100%;border-radius:99px;background:rgba(255,255,255,.4)}
+.sz.me{background:rgba(255,255,255,.1);border:1px solid rgba(127,211,255,.5);border-radius:14px;padding:10px 12px;margin:0 -12px}
+.sz.me .nm{color:#fff;font-weight:700}.sz.me b{font-size:18px;font-weight:900;color:#7fd3ff}
+.sz.me .tr i{background:linear-gradient(90deg,#7fd3ff,#b9a8ff)}
+.scene.on .sz .tr i{animation:grow .9s .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{max-width:0}to{max-width:100%}}.dp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.dp .ctr{position:relative;height:200px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);overflow:hidden;padding-top:16px}
+.dp .wall{position:absolute;top:0;left:0;right:0;height:16px;background:rgba(255,255,255,.25);font-size:10px;text-align:center;line-height:16px;color:#fff}
+.dp i{display:flex;align-items:center;justify-content:center;width:62%;margin:0 auto;background:rgba(255,255,255,.35);border-radius:0 0 8px 8px;max-height:calc(100% - 16px)}
+.dp .me i{background:linear-gradient(180deg,#7fd3ff,#b9a8ff)}
+.dp i b{font-size:15px;font-weight:900;color:#0d2440}
+.dp em{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-style:normal;font-size:12px;color:rgba(255,255,255,.8);line-height:1.3}
+.dp em b{font-size:16px;color:#fff}
+.dp .me em b{color:#7fd3ff}
+.dp p{text-align:center;font-size:13.5px;margin-top:8px;line-height:1.4;font-weight:700}
+.dp p small{font-weight:500;color:rgba(255,255,255,.7)}
+.dp .col:not(.me) p{color:rgba(255,255,255,.75);font-weight:500}
+.scene.on .dp i{animation:drop .9s .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes drop{from{max-height:0}}
+.tabs{gap:5px}.tabs button{padding:7px 10px}.dshot img{aspect-ratio:1/1;max-height:36svh}
+.dshot .lb{position:absolute;top:10px;font-size:11.5px;font-weight:700;padding:5px 8px;border-radius:8px;background:rgba(13,36,64,.8);color:#fff}
+.dshot .lb.l{left:10px;background:linear-gradient(100deg,#126ED6,#5E55D3)}.dshot .lb.r{right:10px}
+.dshot .ai{position:absolute;right:8px;bottom:8px;font-size:10px;color:#fff;background:rgba(0,0,0,.45);padding:3px 6px;border-radius:6px}
+.dstat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px!important}
+.dstat div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:11px 12px}
+.dstat .me{border-color:rgba(127,211,255,.6);background:rgba(127,211,255,.12)}
+.dstat span{display:block;white-space:nowrap;letter-spacing:-.03em;font-size:11px;color:rgba(255,255,255,.75)}
+.dstat b{display:block;font-size:15px;font-weight:900;margin-top:3px}
+.dstat .me b{color:#7fd3ff}
+.dstat small{display:block;font-size:11.5px;color:rgba(255,255,255,.7);margin-top:2px}/* 간격 정리: 내용을 한 덩어리로 모아 가운데 배치 */
+.scene{justify-content:center;gap:0;padding:96px 24px 176px}
+.scene>*{margin-top:0}
+.scene .k{margin-bottom:10px}
+.scene h1,.scene h2{margin-top:0;font-size:32px;line-height:1.3}
+.scene .s{margin-top:14px;line-height:1.55}
+.scene .chips{margin-top:18px}
+.scene .prod{margin:26px auto 0;width:58%}
+.scene .shot{margin-top:24px}
+.scene .vs{margin-top:24px;gap:12px}
+.scene .steps{margin-top:22px}
+.scene .note{margin-top:14px}
+.vs .r b{margin-top:4px;line-height:1.2}
+section h2{line-height:1.32}
+.lead{margin-top:10px}.scene .size,.scene .dp{margin-top:26px}.dp i,.sz i{font-style:normal}
+@media (prefers-reduced-motion:reduce){.rise,.scene.on .rise,.scene.on .float,.scene.on .ph{animation:none!important;opacity:1;transform:none}.ctabar .btn{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="story" id="story" aria-label="아이콘 정수기 3 한눈에 보기">
+  <div class="bars" id="bars"></div>
+  <nav class="tabs" id="tabs"></nav>
+  <button class="tap l" id="prev" aria-label="이전"></button>
+  <button class="tap r" id="next" aria-label="다음"></button>
+
+  <div class="scene bg1" data-tab="자리">
+    <div class="k rise d1">원룸 · 오피스텔 · 신혼집</div>
+    <h1 class="rise d2">주방이 좁아서<br>정수기 놓을 자리,<br><em>포기하셨죠?</em></h1>
+    <div class="chips rise d3"><span>상판이 좁아요</span><span>전자레인지도 겨우</span><span>생수만 쌓여요</span></div>
+    <div class="prod rise float"><img src="https://www.coway-rental.com/assets/ic-hero.jpg" alt="코웨이 아이콘 정수기 3"></div>
+  </div>
+
+  <div class="scene bg1" data-tab="16cm">
+    <div class="k rise d1">코웨이 아이콘 정수기 3</div>
+    <h2 class="rise d2">가로 <em>16cm</em>,<br>이 정도 크기예요</h2>
+    <div class="size">
+      <div class="sz rise d3"><span class="nm">☕ 전기포트 1개</span><span class="tr"><i style="width:44%"></i></span><b>약 20cm</b></div>
+      <div class="sz me rise d3"><span class="nm">💧 아이콘 정수기 3</span><span class="tr"><i style="width:35.5%"></i></span><b>16cm</b></div>
+      <div class="sz rise d4"><span class="nm">📄 A4 용지 가로</span><span class="tr"><i style="width:46.7%"></i></span><b>21cm</b></div>
+      <div class="sz rise d5"><span class="nm">🍱 전자레인지 가로</span><span class="tr"><i style="width:100%"></i></span><b>약 45cm</b></div>
+    </div>
+    <p class="s rise d5">전기포트 하나 놓을 자리면 들어가요. 전자레인지 자리의 3분의 1이에요.</p>
+  </div>
+  <div class="scene bg4" data-tab="깊이">
+    <div class="k rise d1">가로만 보면 안 돼요</div>
+    <h2 class="rise d2">깊이도 <em>38.5cm</em>,<br>앞 공간이 남아요</h2>
+    <div class="shot dshot rise d3"><img src="/icon3-depth.jpg" alt="아이콘 정수기 3과 깊이가 깊은 다른 슬림 정수기 비교" style="object-position:center 62%"><span class="lb l">아이콘 정수기 3</span><span class="lb r">다른 슬림 정수기</span><span class="ai">AI 연출 이미지</span></div>
+    <div class="dstat rise d4">
+      <div class="me"><span>아이콘 정수기 3 · 가로 16cm</span><b>깊이 38.5cm</b><small>앞 공간 21.5cm 남아요</small></div>
+      <div><span>다른 정수기 · 가로 18cm대</span><b>깊이 약 50cm</b><small>앞 공간 약 10cm</small></div>
+    </div>
+    <p class="note rise d5">싱크대 상판 깊이 60cm 기준이에요.</p>
+  </div>
+
+  <div class="scene bg4" data-tab="설치">
+    <div class="k rise d1">실제 설치 모습</div>
+    <h2 class="rise d2">좁은 오피스텔 주방,<br><em>콘센트 옆 한 뼘</em>이면 돼요</h2>
+    <p class="s rise d3">싱크대 옆 남는 자리에 이렇게 들어가요.</p>
+    <div class="shot rise d4"><img src="https://www.coway-rental.com/assets/ic-kitchen.jpg" alt="좁은 주방 상판에 설치된 아이콘 정수기 3" style="object-position:25% center"><span class="tag">📍 실제 설치 사진</span></div>
+  </div>
+
+  <div class="scene bg4" data-tab="생수값">
+    <div class="k rise d1">혼자 사는 오피스텔 기준</div>
+    <h2 class="rise d2">생수, 한 달에<br><em>얼마</em> 쓰세요?</h2>
+    <div class="vs">
+      <div class="r rise d3"><span>2L 생수 하루 1병이면</span><b><span data-count="30">0</span>병 <small>· 한 달 약 60kg</small></b></div>
+      <div class="r rise d4"><span>1병 400원이면 한 달 생수값</span><b>월 <span data-count="12160">0</span>원</b></div>
+    </div>
+    <p class="note rise d5">병 가격 400원은 예시예요. 아래 계산기에서 우리 집 가격으로 바꿔 볼 수 있어요.</p>
+  </div>
+
+  <div class="scene bg5" data-tab="혜택">
+    <div class="k rise d1">12월 신규 렌탈 혜택 + 제휴카드</div>
+    <h2 class="rise d2">생수값보다<br><em>적게</em> 낼 수 있어요</h2>
+    <div class="steps rise d3">
+      <div><span>냉온정 기본 월 렌탈료</span><b>28,900원</b></div>
+      <div><span>처음 12개월 (12월 혜택)</span><b>월 10,000원</b></div>
+      <div><span>13개월부터 제휴카드 할인</span><b>-20,000원</b></div>
+      <div class="hl"><span>카드 할인 후 매달</span><b>8,900원</b></div>
+    </div>
+    <p class="note rise d4">냉온정(CHP-7220N)·자가관리·7년 약정, 우리카드 ICON 전월 30만원 이용 기준 예시예요. 혜택 대상·기간과 카드 조건은 상담 때 확인해 드려요.</p>
+  </div>
+
+  <div class="ctabar">
+    <p class="above">아래 버튼을 클릭하세요.</p>
+    <a class="btn" href="https://www.coway-rental.com/consult.html">우리 집 자리·요금 상담</a>
+    <p class="sub">상담만 받아도 괜찮아요. 듣고 나서 결정하세요.</p>
+  </div>
+</header>
+
+<!-- 설치 사진 -->
+<section>
+  <h2>이 정도 자리면<br><em>충분해요</em></h2>
+  <p class="lead">가로 16cm라 원룸, 오피스텔, 사무실 탕비실처럼 상판이 좁은 곳에도 놓기 좋아요.</p>
+  <div class="pic"><img src="https://www.coway-rental.com/assets/ic-kitchen.jpg" alt="좁은 주방 상판에 설치된 아이콘 정수기 3"></div>
+  <p class="cap">실제 설치 사진</p>
+  <div class="pic"><img src="https://www.coway-rental.com/assets/ic-16cm.jpg" alt="가로 16cm 아이콘 정수기 3"></div>
+  <div class="chk">
+    <div><i>1</i><p><b>가로 16cm, 깊이 38.5cm</b><span>놓을 자리 폭과 깊이를 재서 알려 주세요. 들어가는지 먼저 확인해 드려요.</span></p></div>
+    <div><i>2</i><p><b>콘센트 위치</b><span>가까운 콘센트가 있는지 사진 한 장이면 돼요.</span></p></div>
+    <div><i>3</i><p><b>물 연결</b><span>싱크대 아래 수도에서 연결해요. 설치는 코웨이 기사님이 해요.</span></p></div>
+  </div>
+</section>
+
+<!-- 비교 계산기 -->
+<section class="tile" id="calc">
+  <h2>생수값 vs 아이콘 정수기 3<br><em>한 달 얼마 차이?</em></h2>
+  <p class="lead">식구 수와 모델을 눌러 보세요.</p>
+  <p class="lbl">식구 수</p>
+  <div class="seg" id="fam"><button data-n="1" aria-pressed="true">1인</button><button data-n="2">2인</button><button data-n="3">3인</button><button data-n="4">4인</button></div>
+  <p class="lbl">모델 · 관리 (7년 약정)</p>
+  <div class="seg" id="mdl" style="display:grid;grid-template-columns:1fr 1fr">
+    <button data-p="28900" aria-pressed="true">냉온정 자가</button><button data-p="26900">냉정 자가</button><button data-p="31900">냉온정 방문</button><button data-p="29900">냉정 방문</button>
+  </div>
+  <p class="lbl">제휴카드 할인</p>
+  <div class="seg" id="card"><button data-c="0">안 써요</button><button data-c="20000" aria-pressed="true">월 2만원</button><button data-c="30000">월 3만원</button></div>
+  <div class="calc">
+    <div class="barrow w"><div class="t"><span>생수 한 달</span><b id="vW">-</b></div><div class="track"><i id="bW"></i></div></div>
+    <div class="barrow p1"><div class="t"><span>정수기 처음 12개월</span><b id="vP1">-</b></div><div class="track"><i id="bP1"></i></div></div>
+    <div class="barrow p2"><div class="t"><span id="lP2">정수기 13개월부터</span><b id="vP2">-</b></div><div class="track"><i id="bP2"></i></div></div>
+    <div class="save" id="save"></div>
+    <label class="pin">2L 생수 1병 가격 <input id="price" type="number" inputmode="numeric" value="400" min="0" step="10">원</label>
+  </div>
+  <p class="small">계산 기준: 1인 하루 2L(2L 1병), 한 달은 1년을 12로 나눈 값, 10원 아래는 버려요. 병 가격 400원은 예시예요. 정수기 금액은 2026년 12월 아이콘 정수기 3 신규 렌탈 7년 약정 월 렌탈료이고, 처음 12개월 월 1만원은 12월 신규 렌탈 혜택이에요(대상·기간은 상담 때 확인). 제휴카드 할인은 카드사·전월 실적에 따라 달라요. 예: 우리카드 ICON 전월 30만원 이용 시 월 2만원, 150만원 이용 시 월 3만원(최대 60회). 렌탈등록비 10만원은 면제 여부를 상담 때 안내해요.</p>
+</section>
+
+<section id="faq">
+  <h2>상담 전에<br><em>많이 물어보세요</em></h2>
+  <div style="margin-top:14px">
+    <details><summary>오피스텔인데 설치할 수 있나요?</summary><p>대부분 싱크대 아래 수도에서 연결해요. 놓을 자리와 싱크대 아래 사진을 보내 주시면 설치 가능 여부를 먼저 확인해 드려요.</p></details>
+    <details><summary>1만원 기간이 끝나면 얼마예요?</summary><p>13개월부터는 약정 월 렌탈료가 청구돼요. 냉온정 자가관리 7년이면 월 28,900원이고, 제휴카드 실적을 채우면 그만큼 더 할인돼요. 계약 전에 기간별 금액을 나눠서 보여 드려요.</p></details>
+    <details><summary>제휴카드는 꼭 만들어야 하나요?</summary><p>아니요. 카드 없이도 렌탈할 수 있어요. 지금 쓰시는 카드 사용액을 알려 주시면 카드를 만드는 게 이득인지 같이 계산해 드려요.</p></details>
+    <details><summary>방문관리와 자가관리는 뭐가 달라요?</summary><p>방문관리는 4개월마다 기사님이 찾아와 필터를 바꿔 드리고, 자가관리는 6개월마다 필터를 받아 직접 바꾸는 방식이에요.</p></details>
+    <details><summary>약정 중에 이사 가면요?</summary><p>이사할 때는 코웨이에 이전 설치를 신청하시면 돼요. 이전 설치 비용과 중도 해지 비용은 계약 전에 함께 안내해 드려요.</p></details>
+  </div>
+</section>
+
+<section class="last">
+  <h2>우리 집 자리에 맞는지,<br>요금은 얼마인지 한 번에</h2>
+  <p class="above">아래 버튼을 클릭하세요.</p>
+  <a class="btn" href="https://www.coway-rental.com/consult.html">우리 집 자리·요금 상담</a>
+</section>
+<p class="foot">제품 크기·기능은 코웨이 아이콘 정수기 3(CHP-7220N·CP-7220N) 공식 자료 기준이에요. 월 렌탈료는 2026년 12월 신규 렌탈 약정가이며, 12월 혜택과 제휴카드 할인은 제품·약정·고객 유형·카드 실적에 따라 적용 여부가 달라요. 최종 금액은 상담 때 확인해 드려요. 코웨이 렌탈 상담 010-3490-8733</p>
+</div>
+
+<script>
+(()=>{
+  const st=document.getElementById('story'),sc=[...st.querySelectorAll('.scene')],bars=document.getElementById('bars'),tabs=document.getElementById('tabs');
+  const DUR=5000;let i=0,tm;
+  sc.forEach((s,k)=>{bars.insertAdjacentHTML('beforeend','<div class="bar"><i></i></div>');tabs.insertAdjacentHTML('beforeend',`<button type="button" data-k="${k}">${s.dataset.tab}</button>`)});
+  const bs=[...bars.children],ts=[...tabs.children];
+  const count=s=>s.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count,t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e).toLocaleString('ko-KR');if(p<1)requestAnimationFrame(f)};setTimeout(()=>requestAnimationFrame(f),400)});
+  function go(n){i=(n+sc.length)%sc.length;sc.forEach((s,k)=>s.classList.toggle('on',k===i));bs.forEach((b,k)=>{b.classList.remove('on','done');void b.offsetWidth;if(k<i)b.classList.add('done');if(k===i)b.classList.add('on')});ts.forEach((t,k)=>t.setAttribute('aria-current',k===i));count(sc[i]);clearTimeout(tm);tm=setTimeout(()=>go(i+1),DUR)}
+  tabs.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.k)};
+  document.getElementById('next').onclick=()=>go(i+1);document.getElementById('prev').onclick=()=>go(i-1);
+  st.addEventListener('pointerdown',e=>{if(e.target.closest('a,.tabs'))return;st.classList.add('paused');clearTimeout(tm)});
+  st.addEventListener('pointerup',()=>{if(st.classList.contains('paused')){st.classList.remove('paused');tm=setTimeout(()=>go(i+1),1800)}});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(tm);else go(i)});
+  go(0);
+})();
+(()=>{
+  let n=1,P=28900,C=20000;const T=v=>Math.floor(v/10)*10,W=v=>v.toLocaleString('ko-KR')+'원',$=id=>document.getElementById(id);
+  function calc(){const price=Math.max(0,+$('price').value||0);const water=T(n*365*price/12);const p1=10000;const p2=Math.max(0,P-C);
+    const mx=Math.max(water,P,p1,1);$('vW').textContent=W(water);$('vP1').textContent=W(p1);$('vP2').textContent=W(p2);
+    $('lP2').textContent=C?'정수기 13개월부터 (카드 할인 후)':'정수기 13개월부터';
+    $('bW').style.width=water/mx*100+'%';$('bP1').style.width=p1/mx*100+'%';$('bP2').style.width=p2/mx*100+'%';
+    const d=water-p2;$('save').innerHTML=d>0?`13개월부터 생수보다 <b>매달 ${W(d)}</b> 적게 내요.<br>1년이면 ${W(d*12)} 차이예요.`:`이 조건에선 생수가 매달 ${W(-d)} 더 적어요.<br>제휴카드나 다른 조건으로 줄일 수 있는지 상담 때 계산해 드려요.`}
+  const seg=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b);calc()});
+  seg('fam',b=>n=+b.dataset.n);seg('mdl',b=>P=+b.dataset.p);seg('card',b=>C=+b.dataset.c);$('price').addEventListener('input',calc);calc();
+})();
+</script>
+</body>
+</html>
