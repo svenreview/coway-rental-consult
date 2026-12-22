@@ -250,7 +250,8 @@ section h2{line-height:1.32}
 #flip .face.spin{animation:spin .8s cubic-bezier(.45,.05,.25,1)}
 @keyframes spin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
 .pname{margin-top:12px;line-height:1.4}.pname b{display:block;font-size:16px;font-weight:700}.pname span{display:block;font-size:12px;color:rgba(255,255,255,.65);margin-top:2px}
-@media (max-height:760px){#flip{width:min(46vw,26svh)}.pname{margin-top:8px}.pname b{font-size:14.5px}}
+#flip img.png{object-fit:contain;padding:14%;background:#fff}.pname em{display:block;font-style:normal;font-size:13px;color:rgba(255,255,255,.8);margin-top:1px}.pname b{font-size:17px}
+@media (max-height:760px){.pname em{font-size:12px}#flip{width:min(46vw,26svh)}.pname{margin-top:8px}.pname b{font-size:14.5px}}
 @media (max-height:640px){#flip{width:min(40vw,22svh)}}@media (prefers-reduced-motion:reduce){.rise,.scene.on .rise,.scene.on .float,.scene.on .ph{animation:none!important;opacity:1;transform:none}.ctabar .btn{animation:none}}
 </style>
 </head>
@@ -268,7 +269,7 @@ section h2{line-height:1.32}
     <div class="k rise d1">원룸 · 오피스텔 · 신혼집</div>
     <h1 class="rise d2">주방이 좁아서<br>정수기 놓을 자리,<br><em>포기하셨죠?</em></h1>
     <p class="s rise d3">가로 16cm 아이콘 정수기 3이면 들어가요.</p><div class="chips rise d4"><span>상판이 좁아요</span><span>생수만 쌓여요</span></div>
-    <div class="prodwrap rise d4"><button type="button" class="float" id="flip" aria-label="다른 코웨이 제품 보기"><span class="face" id="face"><img id="flipImg" src="https://www.coway-rental.com/assets/ic-hero.jpg" alt="코웨이 아이콘 정수기 3"></span></button><p class="pname"><b id="flipName">아이콘 정수기 3</b><span>사진을 누르면 다른 제품이 나와요 ↻</span></p></div>
+    <div class="prodwrap rise d4"><button type="button" class="float" id="flip" aria-label="다른 코웨이 제품 보기"><span class="face" id="face"><img id="flipImg" src="https://www.coway-rental.com/assets/ic-hero.jpg" alt="코웨이 아이콘 정수기 3"></span></button><p class="pname"><b id="flipCat">정수기</b><em id="flipName">아이콘 정수기 3</em><span>사진을 누르면 다른 제품이 나와요 ↻</span></p></div>
   </div>
 
   <div class="scene bg1" data-tab="16cm">
@@ -448,8 +449,9 @@ section h2{line-height:1.32}
   seg('fam',b=>n=+b.dataset.n);seg('mdl',b=>P=+b.dataset.p);seg('card',b=>C=+b.dataset.c);$('price').addEventListener('input',calc);calc();
 })();
 (()=>{const dock=document.getElementById('dock'),hero=document.getElementById('story'),last=document.querySelector('.last');let h=true,l=false;const u=()=>dock.classList.toggle('show',!h&&!l);new IntersectionObserver(e=>{h=e[0].isIntersecting;u()}).observe(hero);new IntersectionObserver(e=>{l=e[0].isIntersecting;u()}).observe(last);})();
-(()=>{const A='https://www.coway-rental.com/assets/';const P=[['ic-hero','아이콘 정수기 3'],['sf-hero','스퀘어핏 공기청정기'],['sb-hero','룰루 스타일 비데 플러스'],['pp-hero','비렉스 프라임 플러스2 매트리스'],['tc-hero','비렉스 트리플체어 안마의자'],['zf-hero','제로 음식물처리기 미생물형']];
-P.forEach(p=>{const im=new Image();im.src=A+p[0]+'.jpg'});let k=0,busy=false;const btn=document.getElementById('flip'),face=document.getElementById('face'),img=document.getElementById('flipImg'),nm=document.getElementById('flipName');
-btn.addEventListener('click',e=>{e.stopPropagation();if(window.holdStory)holdStory();if(busy)return;busy=true;k=(k+1)%P.length;face.classList.remove('spin');void face.offsetWidth;face.classList.add('spin');setTimeout(()=>{img.src=A+P[k][0]+'.jpg';img.alt='코웨이 '+P[k][1];nm.textContent=P[k][1]},380);setTimeout(()=>{busy=false},800)});})();</script>
+(()=>{const A='https://www.coway-rental.com/assets/',M='https://mall.cowaystatic.com/static/upload/product/product/';
+const P=[[A+'ic-hero.jpg','정수기','아이콘 정수기 3'],[A+'nb-hero.jpg','공기청정기','노블 공기청정기 플러스'],[A+'sb-hero.jpg','비데','룰루 스타일 비데 플러스'],[A+'pp-hero.jpg','매트리스','비렉스 프라임 플러스2'],[A+'tc-hero.jpg','안마의자','비렉스 트리플체어'],[A+'zf-hero.jpg','음식물처리기','제로 음식물처리기 미생물형'],[A+'cw-hero.jpg','의류청정기','사계절 의류청정기 더블케어'],[M+'ID0101_7148_attimg_org.png','안마베드','비렉스 마사지셋',1],[A+'ind-hero.jpg','전기레인지','프라임 인덕션'],[M+'ID0101_8816_attimg_org.png','웨어러블 로봇','보행보조 웨어러블 로봇',1],[M+'ID0101_7475_attimg_org.png','테라솔 P','개인용 저주파 자극기',1]];
+P.forEach(p=>{const im=new Image();im.src=p[0]});let k=0,busy=false;const btn=document.getElementById('flip'),face=document.getElementById('face'),img=document.getElementById('flipImg'),nm=document.getElementById('flipName'),cat=document.getElementById('flipCat');
+btn.addEventListener('click',e=>{e.stopPropagation();if(window.holdStory)holdStory();if(busy)return;busy=true;k=(k+1)%P.length;face.classList.remove('spin');void face.offsetWidth;face.classList.add('spin');setTimeout(()=>{const p=P[k];img.src=p[0];img.alt='코웨이 '+p[2];img.classList.toggle('png',!!p[3]);cat.textContent=p[1];nm.textContent=p[2]},380);setTimeout(()=>{busy=false},800)});})();</script>
 </body>
 </html>
