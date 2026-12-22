@@ -32,16 +32,18 @@ module.exports = async (req, res) => {
   for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'referrer']) row[k] = clip(utm[k], 120) || null;
   if (!row.name || !row.contact) return res.status(400).json({ error: '이름과 연락처를 적어 주세요' });
   if (!row.consent) return res.status(400).json({ error: '개인정보 수집·이용에 동의해 주세요' });
-  const r = await fetch(`${SB_URL}/rest/v1/inquiries`, { method: 'POST', headers: { ...sbHeaders(), Prefer: 'return=minimal' }, body: JSON.stringify(row) });
-  if (!r.ok) {
-    // 저장 실패 원인을 Vercel 로그에 남기고, 상담을 놓치지 않도록 노션 접수 DB에는 따로 남겨 둔다.
-    console.error('supabase', r.status, await r.text().catch(() => ''));
-    await notionLog({ ...row, message: `[Supabase 저장 실패] ${row.message || ''}` }).catch(() => {});
-    return res.status(500).json({ error: '저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.' });
-  }
-  // 알림이 실패해도 접수는 된 것으로 본다. 메일·문자·시트 기록을 동시에 시도한다.
-  await Promise.allSettled([notify(row, req.headers.host), telegramAlert(row), textAlerts(row), sheetLog(row), notionLog(row)]);
-  return res.status(200).json({ ok: true });
+  const r = await fetch(`${SB_URL}/rest/v1/inquiries`, { method: 'POST', headers: { ...sbHeaders(), Prefer: 'return=minimal' }, body: JSON.stringify(row) })
+    .catch(e => ({ ok: false, status: 0, text: async () => String(e) }));
+  const saved = r.ok;
+  if (!saved) console.error('supabase', r.status, await r.text().catch(() => ''));
+  // (2026-12-22) 저장소 저장이 실패해도 알림은 항상 보낸다. 실패하면 알림에 [저장소 저장 실패]를 붙인다.
+  const alertRow = saved ? row : { ...row, message: `[저장소 저장 실패] ${row.message || ''}` };
+  const results = await Promise.allSettled([notify(alertRow, req.headers.host), telegramAlert(alertRow), textAlerts(row), sheetLog(alertRow), notionLog(alertRow)]);
+  if (saved) return res.status(200).json({ ok: true });
+  // 저장소가 실패해도 메일·텔레그램·노션 중 하나라도 실제로 남았으면 접수된 것으로 보고 고객에게 '접수됐어요'를 보여 준다(중복 신청 방지).
+  const delivered = [results[0], results[1], results[4]].some(x => x.status === 'fulfilled' && x.value === true);
+  if (delivered) return res.status(200).json({ ok: true });
+  return res.status(500).json({ error: '저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.' });
 };
 
 // 사은품 신청이면 상품 번호([g01])로 GIFT_SOURCES 환경변수에서 쿠팡 링크와 실제 주문할 아마존 링크를 찾아 붙인다.
@@ -90,12 +92,14 @@ async function notify(row, host) {
     `유입 경로: ${source}`,
     `관리자 페이지: https://${host}/admin`,
   ].join('\n');
-  await fetch('https://api.resend.com/emails', {
+  const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ from: process.env.NOTIFY_FROM || '코웨이 상담 알림 <onboarding@resend.dev>', to: [to], subject: `${giftLines.length ? '새 사은품 신청' : '새 상담 신청'}: ${row.name}`, text }),
     signal: AbortSignal.timeout(5000),
   });
+  if (!r.ok) console.error('resend', r.status, await r.text().catch(() => ''));
+  return r.ok;
 }
 
 // ── 카카오 알림톡 (솔라피) ─────────────────────────────────────────
@@ -176,12 +180,14 @@ async function telegramAlert(row) {
     '통화가 어려우시면 편한 시간을 문자로 남겨주세요.',
     '코웨이 렌탈·상담 문의 010-3490-8733',
   );
-  await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+  const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ chat_id: chat, text: lines.join('\n').slice(0, 4000), disable_web_page_preview: true }),
     signal: AbortSignal.timeout(5000),
   });
+  if (!r.ok) console.error('telegram', r.status, await r.text().catch(() => ''));
+  return r.ok;
 }
 
 // ── 구글 시트 기록 ─────────────────────────────────────────────────
@@ -225,4 +231,5 @@ async function notionLog(row) {
     signal: AbortSignal.timeout(5000),
   });
   if (!r.ok) console.error('notion', r.status, await r.text().catch(() => ''));
+  return r.ok;
 }
