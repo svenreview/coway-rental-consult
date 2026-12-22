@@ -242,5 +242,6 @@ src="https://www.facebook.com/tr?id=1801530487790406&ev=PageView&noscript=1"
 <script src="assets/common.js"></script>
 <script src="assets/elite.js"></script>
 <style id="m-fix">.hv-facts li{flex-wrap:wrap}.hv-facts strong{flex:0 1 auto;max-width:100%;overflow-wrap:anywhere;word-break:keep-all}.hv-facts p{flex:1 1 180px;min-width:0}</style>
+<script id="m-jump">document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#ms-form"]');if(!a)return;var s=document.getElementById('ms-form');if(!s)return;var f=s.querySelector('form')||s;e.preventDefault();var go=function(b){var hd=document.querySelector('header');var cs=hd&&getComputedStyle(hd);var h=(hd&&(cs.position==='fixed'||cs.position==='sticky')?hd.getBoundingClientRect().bottom:0)+12;window.scrollTo({top:f.getBoundingClientRect().top+window.scrollY-h,behavior:b})};go('smooth');setTimeout(function(){go('smooth')},900);setTimeout(function(){go('auto')},1800);if(history.replaceState)history.replaceState(null,'','#ms-form')});</script>
 </body>
 </html>
