@@ -13,6 +13,8 @@
   const addCss = () => { const s = document.createElement('style'); s.textContent = css; document.head.appendChild(s); };
   const KEY = 'app-install-dismissed';
   if (localStorage.getItem(KEY)) return;
+  // 상담 신청 화면에서는 신청 버튼을 가리지 않게 설치 안내를 띄우지 않는다
+  if (/consult\.html$/.test(location.pathname)) return;
   let deferred = null;
   window.addEventListener('beforeinstallprompt', e => {
     e.preventDefault(); deferred = e;
@@ -30,6 +32,7 @@
       if (choice && choice.outcome === 'dismissed') localStorage.setItem(KEY, '1');
     });
     document.body.appendChild(b);
+    setTimeout(() => b.remove(), 12000); // 12초 뒤 조용히 사라짐(다음 방문 때 다시 보임)
   });
   window.addEventListener('appinstalled', () => { const b = document.querySelector('.app-install'); if (b) b.remove(); });
   // 아이폰 사파리는 설치 버튼이 없어서, 한 번만 방법을 알려 준다.
