@@ -1,0 +1,55 @@
+{
+  "name": "코웨이 렌탈 상담",
+  "short_name": "코웨이 상담",
+  "description": "코웨이 제품을 둘러보고 렌탈 상담을 신청하는 앱",
+  "id": "/",
+  "start_url": "/?utm_source=app&utm_medium=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "ko",
+  "background_color": "#FFFFFF",
+  "theme_color": "#123463",
+  "icons": [
+    {
+      "src": "/app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/app-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "상담 신청",
+      "url": "/consult.html?utm_source=app&utm_medium=pwa",
+      "icons": [
+        {
+          "src": "/app-icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "제품 보기",
+      "url": "/products.html?utm_source=app&utm_medium=pwa",
+      "icons": [
+        {
+          "src": "/app-icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
