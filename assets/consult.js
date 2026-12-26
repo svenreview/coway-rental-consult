@@ -109,6 +109,15 @@
     if (document.activeElement === el) el.setSelectionRange(pos, pos);
   });
 
+  // 신규 렌탈만 접수한다: 재렌탈·해지·A/S를 고르면 신청 칸을 닫고 고객센터를 안내한다
+  const ctype = () => (form.ctype ? form.ctype.value : ''); // 예전 화면이 캐시에 남아 있으면 선택 칸이 없을 수 있다
+  const isExisting = () => ctype() === '재렌탈';
+  form.querySelectorAll('[name=ctype]').forEach(r => r.addEventListener('change', () => {
+    document.querySelector('#new-block').hidden = !isExisting();
+    document.querySelector('#new-only').hidden = isExisting();
+    msg.hidden = true;
+  }));
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
     msg.hidden = true;
@@ -117,12 +126,14 @@
       contact: /^[\d\s-]+$/.test(form.contact.value) ? hyphen(form.contact.value) : form.contact.value.trim(),
       kind: form.kind.value,
       products: Site.basket().map(i => i.category + ' - ' + i.name),
-      message: form.message.value.trim(),
+      message: `${ctype() ? `[신규 · ${ctype()}] ` : ''}${form.message.value.trim()}`.trim(),
       consent: form.consent.checked,
       website: form.website.value,
       utm: Site.utm(),
     };
     const fail = text => { msg.textContent = text; msg.hidden = false; };
+    if (form.ctype && !ctype()) return fail('상담 종류를 골라 주세요.');
+    if (isExisting()) return;
     if (!data.name || !data.contact) return fail('이름과 연락처를 적어 주세요.');
     if (!data.consent) return fail('개인정보 수집·이용에 동의해 주세요.');
     const button = submitButton;
