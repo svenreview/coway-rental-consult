@@ -10,6 +10,18 @@ const clip = (v, n) => String(v ?? '').trim().slice(0, n);
 
 const ORIGINS = ['https://ksven.kr', 'https://www.ksven.kr', 'https://www.coway-rental.com'];
 
+// 같은 IP의 반복 요청 제한. 서버 인스턴스별 메모리라 보조 방어다.
+const hits = new Map();
+const ipOf = (req) => String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || 'unknown').split(',')[0].trim();
+function recent(ip) {
+  const now = Date.now();
+  if (hits.size > 5000) for (const [k, v] of hits) if (now - v[v.length - 1] > 10 * 60000) hits.delete(k);
+  const list = (hits.get(ip) || []).filter((t) => now - t < 10 * 60000);
+  if (list.length) hits.set(ip, list); else hits.delete(ip);
+  return list;
+}
+const LIMIT = 10;
+
 module.exports = async (req, res) => {
   const origin = req.headers.origin;
   if (ORIGINS.includes(origin)) { res.setHeader('Access-Control-Allow-Origin', origin); res.setHeader('Vary', 'Origin'); }
@@ -37,6 +49,10 @@ module.exports = async (req, res) => {
   const src = utm.utm_source ? [utm.utm_source, utm.utm_medium, utm.utm_campaign, utm.utm_content].map(v => clip(v, 60)).filter(Boolean).join(' / ') : (clip(utm.referrer, 120) || '직접 방문');
   if (!row.name || !row.contact) return res.status(400).json({ error: '상호/성함과 연락처를 적어 주세요' });
   if (!row.consent) return res.status(400).json({ error: '개인정보 수집·이용에 동의해 주세요' });
+  const ip = ipOf(req);
+  const list = recent(ip);
+  if (list.length >= LIMIT) { res.setHeader('Retry-After', '600'); return res.status(429).json({ error: '신청이 짧은 시간에 여러 번 들어왔어요. 010-3490-8733으로 연락해 주세요.' }); }
+  hits.set(ip, [...list, Date.now()]);
 
   const lines = [
     '📸 [잘파연] 인스타 릴스 상담 신청',

@@ -14,12 +14,32 @@ const same = (a, b) => {
 };
 const STATUSES = ['새 문의', '연락함', '완료'];
 
+// 같은 IP의 반복 요청 제한. 서버 인스턴스별 메모리라 보조 방어다.
+const fails = new Map();
+const ipOf = (req) => String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || 'unknown').split(',')[0].trim();
+function recent(ip) {
+  const now = Date.now();
+  if (fails.size > 5000) for (const [k, v] of fails) if (now - v[v.length - 1] > 15 * 60000) fails.delete(k);
+  const list = (fails.get(ip) || []).filter((t) => now - t < 15 * 60000);
+  if (list.length) fails.set(ip, list); else fails.delete(ip);
+  return list;
+}
+const LIMIT = 5;
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   const pass = process.env.ADMIN_PASSWORD;
   if (!pass) return res.status(500).json({ error: 'Vercel 환경변수에 ADMIN_PASSWORD를 넣고 Redeploy 해 주세요.' });
-  if (!same(req.headers['x-admin-password'] || '', pass)) return res.status(401).json({ error: '비밀번호가 맞지 않아요.' });
+  const ip = ipOf(req);
+  const list = recent(ip);
+  if (list.length >= LIMIT) { res.setHeader('Retry-After', '900'); return res.status(429).json({ error: '여러 번 틀려서 잠시 잠갔어요. 15분 뒤 다시 시도해 주세요.' }); }
+  const given = req.headers['x-admin-password'] || '';
+  if (!same(given, pass)) {
+    if (given) fails.set(ip, [...list, Date.now()]);
+    return res.status(401).json({ error: '비밀번호가 맞지 않아요.' });
+  }
+  fails.delete(ip);
   if (!SB_URL || !SB_KEY) return res.status(500).json({ error: 'Supabase 연결 정보가 없어요.' });
 
   if (req.method === 'GET') {
