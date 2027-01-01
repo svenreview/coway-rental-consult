@@ -39,6 +39,26 @@ var of=window.fetch;if(of){window.fetch=function(u,o){var p=of.apply(window,argu
 })();
 </script>
 <!-- /Google tag GA4 -->
+<!-- Meta Pixel 1801530487790406 기본 코드 + 이벤트 (Contact) -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1801530487790406');
+fbq('track', 'PageView');
+(function(){if(window.__ksgFbEv)return;window.__ksgFbEv=1;
+function fb(){try{if(typeof window.fbq==='function')window.fbq.apply(window,arguments)}catch(x){}}
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;if(a.classList&&a.classList.contains('ms-btn-kakao'))return;var h=a.getAttribute('href')||'';
+if(/^tel:/i.test(h)){fb('track','Contact',{content_name:'phone'})}
+else if(/pf\.kakao\.com|open\.kakao\.com|qr\.kakao\.com|talk\.kakao|kakaotalk:/i.test(h)){fb('track','Contact',{content_name:'kakao'})}},true);
+})();
+</script>
+<!-- /Meta Pixel 이벤트 -->
 </head>
 <body class="quiz-page">
 

@@ -74,6 +74,16 @@ var of=window.fetch;if(of){window.fetch=function(u,o){var p=of.apply(window,argu
 })();
 </script>
 <!-- /Google tag GA4 -->
+<!-- Meta Pixel 1801530487790406 이벤트 (Contact) -->
+<script>
+(function(){if(window.__ksgFbEv)return;window.__ksgFbEv=1;
+function fb(){try{if(typeof window.fbq==='function')window.fbq.apply(window,arguments)}catch(x){}}
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;if(a.classList&&a.classList.contains('ms-btn-kakao'))return;var h=a.getAttribute('href')||'';
+if(/^tel:/i.test(h)){fb('track','Contact',{content_name:'phone'})}
+else if(/pf\.kakao\.com|open\.kakao\.com|qr\.kakao\.com|talk\.kakao|kakaotalk:/i.test(h)){fb('track','Contact',{content_name:'kakao'})}},true);
+})();
+</script>
+<!-- /Meta Pixel 이벤트 -->
 </head>
 <body class="ms ic">
 
