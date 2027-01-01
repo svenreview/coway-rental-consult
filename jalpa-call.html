@@ -26,6 +26,21 @@ h1 em{font-style:normal;background:#ffd400;padding:0 6px;border-radius:6px}
 .hint{font-size:13px;color:#777;line-height:1.6}
 .site{display:block;margin-top:30px;padding:15px;border-radius:14px;background:#fff;color:#111;font-weight:700;font-size:16px;text-decoration:none;border:1px solid #eadfa8}
 </style>
+<!-- Google tag (gtag.js) GA4 G-SCK6C2HEZ9 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SCK6C2HEZ9"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-SCK6C2HEZ9');
+(function(){if(window.__ksgGa)return;window.__ksgGa=1;var lastForm='';
+function ev(n,p){try{p.page_path=location.pathname;gtag('event',n,p)}catch(x){}}
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;var h=a.getAttribute('href')||'';
+if(/^tel:/i.test(h)){ev('phone_click',{link_url:h})}
+else if(/pf\.kakao\.com|open\.kakao\.com|qr\.kakao\.com|talk\.kakao|kakaotalk:|\/\/t\.me\/|telegram\.me|tg:\/\//i.test(h)){ev('contact_click',{link_url:h,contact_type:/kakao/i.test(h)?'kakao':'telegram'})}},true);
+document.addEventListener('submit',function(e){var f=e.target;if(!f||!f.getAttribute)return;lastForm=f.getAttribute('name')||f.id||f.getAttribute('data-form-name')||String(f.className||'').split(' ')[0]||'form';},true);
+var of=window.fetch;if(of){window.fetch=function(u,o){var p=of.apply(window,arguments);try{var url=typeof u==='string'?u:(u&&u.url)||'';var m=(o&&o.method)||(u&&u.method)||'GET';if(/POST/i.test(m)&&/\/api\/(jalpa-)?inquiry/.test(url)){p.then(function(r){if(r&&r.ok)ev('generate_lead',{form_name:lastForm||'inquiry'})},function(){})}}catch(x){}return p}}
+})();
+</script>
+<!-- /Google tag GA4 -->
 </head>
 <body>
 <main class="box">
